@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPWR Screening Tool - HTML</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #0f172a;
+      --primary-2: #1e293b;
+      --accent: #0369a1;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --yellow: #d97706;
+      --yellow-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue-bg: #dbeafe;
+      --blue-text: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .hidden { display: none !important; }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 38px; line-height: 1.1; margin-bottom: 12px; }
+    h2 { font-size: 26px; margin-bottom: 8px; }
+    h3 { font-size: 16px; margin-bottom: 8px; }
+    .lead { color: var(--muted); max-width: 760px; margin-bottom: 26px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .intro-grid, .option-grid, .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .intro-card, .option-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .intro-code, .section-code {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .chip-alert {
+      background: #fff1f2;
+      color: #b91c1c;
+      border-color: #fda4af;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .option-card label { display: block; cursor: pointer; }
+    .option-card input { margin-right: 8px; }
+    .selected {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .summary-item { margin-bottom: 8px; }
+    .pill {
+      display: inline-block;
+      margin: 4px 6px 0 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      font-size: 12px;
+    }
+    .progress-wrap { margin: 12px 0 22px; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #94a3b8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px;
+      align-items: start;
+    }
+    .cat-header { display: flex; gap: 14px; margin-bottom: 16px; }
+    .cat-code {
+      width: 46px;
+      height: 46px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .key-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .question-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    .tag-mandatory { background: var(--blue-bg); color: var(--blue-text); }
+    .tag-voluntary { background: #f0fdf4; color: #166534; }
+    .ref { font-size: 11px; color: #94a3b8; background: #f1f5f9; padding: 3px 8px; border-radius: 6px; }
+    .question-text { font-weight: 700; margin-bottom: 10px; }
+    .answer-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .answer-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .answer-btn strong { display: block; margin-bottom: 2px; }
+    .answer-btn small { color: #64748b; }
+    .answer-btn.complete.selected-answer { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .answer-btn.partial.selected-answer { border-color: var(--yellow); background: var(--yellow-bg); color: var(--yellow); }
+    .answer-btn.absent.selected-answer { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .hint-toggle {
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .hint-box.open { display: block; }
+    .sidebar .card { margin-bottom: 14px; }
+    .profile-row, .side-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+    .side-row { cursor: pointer; align-items: center; }
+    .side-row.active { background: #f8fafc; padding: 8px; border-radius: 8px; }
+    .score-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .score-ok { background: var(--green-bg); color: #065f46; }
+    .score-mid { background: var(--yellow-bg); color: #92400e; }
+    .score-bad { background: var(--red-bg); color: #991b1b; }
+    .score-na { background: #e5e7eb; color: #374151; }
+    .results-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .overall-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .overall-pct { font-size: 40px; font-weight: 700; }
+    .stats { display: flex; flex-direction: column; gap: 12px; }
+    .stat-row { display: flex; gap: 10px; align-items: baseline; }
+    .stat-row strong { font-size: 28px; }
+    .cat-score-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .bar-outer { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+    .bar-inner { height: 100%; }
+    .gap-box {
+      margin-top: 10px;
+      border-left: 3px solid var(--red);
+      background: #fff5f5;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .gap-box.partial { border-left-color: var(--yellow); background: #fffbeb; }
+    .gap-box.na { border-left-color: #9ca3af; background: #f3f4f6; }
+    .empty-state {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    
+    .executive-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .executive-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #1e293b;
+    }
+    .executive-hero .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .executive-hero h3 {
+      font-size: 28px;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+    .executive-hero p {
+      margin: 0;
+      color: #e2e8f0;
+    }
+    .executive-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-card .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .kpi-card .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .executive-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .executive-list {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+    .executive-list li { margin-bottom: 8px; }
+    .priority-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .priority-item {
+      border-left: 4px solid var(--red);
+      background: #fff5f5;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+    }
+    .priority-item.mid {
+      border-left-color: var(--yellow);
+      background: #fffbeb;
+    }
+    .priority-item.na {
+      border-left-color: #9ca3af;
+      background: #f3f4f6;
+    }
+    .executive-obligations-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .executive-obligations-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .executive-obligations-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+    .obligation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 0;
+    }
+    .obligation-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .obligation-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .obligation-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .obligation-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .obligation-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: inset 0 -1px 0 rgba(15,23,42,0.08);
+    }
+    .obligation-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .obligation-title {
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .obligation-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .obligation-support {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 13px;
+      color: #475569;
+    }
+    .obligation-empty {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .obligation-support-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .obligation-support ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    .obligation-support li {
+      margin-bottom: 8px;
+    }
+
+
+    .service-scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .service-question {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .service-question h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    .stacked-options label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .stacked-options input {
+      margin-right: 8px;
+    }
+    .service-recommendation-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .service-recommendation-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .service-recommendation-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .service-card-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .service-card-body {
+      padding: 14px;
+    }
+    .service-card-body p {
+      margin-bottom: 10px;
+      color: #334155;
+    }
+    .service-card-body ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    .service-card-body li {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+    .service-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .service-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .phase-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .phase-pill {
+      background: #0f2359;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .service-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pdf-intro-box {
+      display: none;
+    }
+    .pdf-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .mail-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .mail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .mail-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .print-export-root {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    @media print {
+      body { background: #fff; }
+      .print-export-root { max-width: none; padding: 0; }
+      .obligation-card, .executive-block, .overall-card, .kpi-card, .cat-score-card { break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media (max-width: 900px) {
+      .executive-grid { grid-template-columns: 1fr; }
+      .executive-kpis { grid-template-columns: 1fr 1fr; }
+
+      .main-grid { grid-template-columns: 1fr; }
+      .answer-row { grid-template-columns: 1fr; }
+    }
+  
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin: 0 0 12px 0;
+      padding-top: 0;
+    }
+    .section-head-left {
+      min-width: 0;
+      flex: 1;
+    }
+    .section-head-left .badge {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .section-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+      background: transparent;
+    }
+    .section-logo img {
+      height: 60px;
+      width: auto;
+      display: block;
+      background: transparent;
+    }
+    .progress-wrap {
+      margin-top: 0;
+    }
+    .results-top .results-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .pdf-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 16px;
+      padding-top: 0;
+    }
+    .pdf-title-row .section-logo img {
+      height: 60px;
+    }
+    @media (max-width: 900px) {
+      .section-logo img,
+      .pdf-title-row .section-logo img {
+        height: 42px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+    }
+    @media (max-width: 640px) {
+      .section-head,
+      .pdf-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .section-logo {
+        justify-content: flex-start;
+      }
+    }
+
+  
+    .powered-by {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      line-height: 1.1;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .section-logo {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .results-top {
+      display: block;
+      margin-bottom: 20px;
+    }
+    .results-header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 10px;
+    }
+    .results-header-left {
+      min-width: 0;
+      flex: 1;
+    }
+    .results-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .results-top .section-head {
+      margin-bottom: 0;
+    }
+    .results-top .section-head-left h2 {
+      margin-bottom: 0;
+    }
+    .results-actions-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .pdf-title-row .section-logo {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    @media (max-width: 900px) {
+      .results-header-main {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .results-header-main .section-logo {
+        align-items: flex-start;
+      }
+      .results-header-main .powered-by {
+        text-align: left;
+      }
+      .results-actions-row {
+        gap: 10px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="screen-intro">
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="badge">PPWR · Reg. (UE) 2025/40</div>
+          <h1>PPWR Compliance Screening Tool</h1>
+        </div>
+        <div class="section-logo"><div class="powered-by">powered by</div><img src="data:image/png;base64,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" alt="NTT DATA logo" /></div>
+      </div>
+      <p class="lead">Strumento di autovalutazione per compliance officer e team legale. Valuta l'impatto del Regolamento Europeo Imballaggi sulla tua azienda nelle 7 aree di rischio principali.</p>
+      <div class="intro-grid" id="intro-grid"></div>
+      <div class="chips">
+        <span class="chip">7 aree di rischio</span>
+        <span class="chip">10–15 min</span>
+        <span class="chip chip-alert">Scadenza urgente: 12/08/2026 (PFAS)</span>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="goTo('screen-onboarding')">Configura e avvia →</button>
+      </div>
+      <p class="small muted" style="margin-top:20px;">Screening preliminare basato su Reg. (UE) 2025/40. Non sostituisce consulenza legale o audit formali.</p>
+    </section>
+
+    <section id="screen-onboarding" class="hidden">
+      <button class="btn-secondary" onclick="goTo('screen-intro')">← Torna all'inizio</button>
+      <div style="height:16px"></div>
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="badge">Configurazione screening</div>
+          <h2>Definisci il perimetro</h2>
+        </div>
+        <div class="section-logo"><div class="powered-by">powered by</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABjwAAAG2CAYAAADLFS87AAAbP0lEQVR4nO3dW3KkuhIFUNzRQ/OIPBCPyHPz+XDXcblcL0BImam1Iu7njUMJIcHe4F4WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIKSX0QcArPD28dntv/X+Gn99MB4AAAAAwD8CPIioZ5C/1ojg33gAAAAAAA8I6iCCyIH+I0cE/sYDAAAAAFhJMAcjZA70H9kS+BsPAAAAAGAnQRz0UjnUv+Ve2G88AAAAAICGhG9wpBlD/VveX1+MxxnlBwAAAAA0JXCDIwj2eZbiAwAAAACaELRBK0oO9lJ+AAAAAMBmwjXYS9FBa4oPAAAAAFhNqAZbKTo4muIDAAAAAJ4mTIO1FB30pvgAAAAAgIeEaPAsRQejKT4AAAAA4CbhGTyi6CASpQcAAAAAXCU4g3uUHUSl+AAAAACAHwRmcI2igywUHwAAAACwLMuy/Bl9ABCOsoNMzFcAAAAAWJbFFx7wTXBMdr72AAAAAGBivvCAZVF2UIN5DAAAAMDEvA3M3ATEVOVrDwAAAAAm4wsP5qXsoDLzGwAAAIDJKDyYkzCYGZjnAAAAAEzEnzxhLgJgZuVPXAEAAABQnC88mIeyg5mZ/wAAAAAUp/BgDsJecB0AAAAAUJrCg/qEvPDN9QAAAABAUQoPahPuwm+uCwAAAAAK8o/YUpNAFx7zD5kDAAAAUIiwi3qUHbCO4gMAAACAAvxJK2pRdsB6rhsAAAAAClB4UIfQFrZz/QAAAACQnMKDGoS1sJ/rCAAAAIDEFB7kJ6SFdlxPAAAAACSl8CA34Sy057oCAAAAICGFB3kJZQEAAAAA+EfhAcBvCkUAAAAAknkZfQCwiTD22/vr7+vY+DzP+N13bXwAAAAAICBBFvnMHEY/Ez7PPD5bGdf7lB4AAAAAJCDEIpfZQue1QfNs49OSsb5P6QEAAABAcAIs8pglYN4aLM8yPkcy9vcpPQAAAAAITHhFDjMEynvC5BnGpxfn4T6lBwAAAABB/Rl9ADC999cXIXsge8Zz77kEAAAAADZTeBBf1UBfOF5X5XNb9XoEAAAAIL2agRx1VAxXWwbhFccnCufpvqqFDgAAAABpCayIq1pI3DogrjY+ESk97lN6AAAAABCIP2lFTNXCYWVHznC85ThX/jNXAAAAABCAwgOOJOT+choDY1FrTmQs3gAAAAAoq0boRi1VQtSjQu1M43NvDKr8jj0yjcE9VQocAAAAAFLzhQexCIDvyzQ+j8YgU0h+1LhnGoN7Ms1LAAAAAMpSeEBLlf5c0R7PjoGxMmcAAAAAoBGFB3Fkf0v86NA6y/isHYcsYf/R459lHG7JMj8BAAAAKEvhQQzZw9LsYXUrW8fB+H3JPg7Zr2MAAAAAUlN4wF49QuoMQfLeccgQ9vc4DxnGAQAAAAACUngwXoYw/xZlx5dW45Ah7Fd63JdhvgIAAABQksIDtsocSrfUehyM6xfjAAAAAACrKDwYK+vb4L3C6Ojjc9Q4RA/7e52X6ONwS/R5CwAAAEBJCg/GyRqKZg2hySnrfMt6fQMAAACQlsID1ugZPkcPjI8ei+hBf8/zE30sAAAAACAAhQdjRA/zrxE6f+s1Fsb8W8axyHidAwAAAJCWwgOe0TtsjhwU9x6LjEH/UYwFAAAAANwkPKO/yGH+NSNC5shjZDx+Mh6PKWrGWDtPnCcAAAAgub+jDwBCEwD+NGo83l9f0oX8RzIeXLN3Tlz7/1sDAQAAgEQEGfSVKaQdFfRFHaMIwaex+SnqeFwTYf5U1GsOzH7+Rl9rz47/6OPkeM/MBfNgDhHXZXMvhohzYw/zaoxo88g8mIP7nLiirQnwgC884BqLORBZ7xv903/P2ggAsd26R7CHs4Yvf4Fz1gSSUXjQjyb+sahjFGUji/qnnN4+PoeMUdTxuGbUGFUz+nwrPgAgp/N7CPs4W5hDwLnLZ1PrAoH8GX0AEI5FmkzM13mMLjvORToWAGCdt4/P//8HW5hDwCVrAoEoPOgjy6InPP4t2phEO54IsoxJlnUgoohj54YWAPKzn7OXOQScU4gSgMIDTkaHxjaD3Jw/jhJ9bkU/PgDgMeEUe5lDwCVrAoMoPDieBS6v0SXQLVGPa6QsY2I9WCfLeGU5TgDgPqE1e5lDwDlrAgMoPGBZ8oTFcI95XEu2m8JsxwsA3GZfZy9zCDhnTaAjhQfHyrCgRQiJI45ThHG5J/rxwYwirmUAwDb2dfYyh4BzvvagE4UHQCsRNu4MRVCEcYrOGAEAEbgnYS9zCLhkXeBgCg/mliEcHiHLuGQ5zt6MS27Zb/6yHz8A8JO9nb3MIeCSdYEDKTw4jsULuMX6UJvzCwC12NvZyxwCLlkXOIjCg3lFeQveAl9LlPMZZX6zTpT500Kl3wIA2NvZzxwCoAOFB8eIfiMjDL4t29hkO96ejA0AAC1Ff84jPnMIOGdN4AAKDwDGcGPzU8XxqPibAGB29ncAWrKv0JjCg/l4652ZmO8AAEAkwk0ADqTwoD03L3kJx+nNelGfcwwA9djfAWjJvkJDCg/mEi3Qt6C34bzeF218+C3anGmt+u8DAGAd94cAHEThAQAAAKwjsAagJfsKjSg8aCvy4uQtd2YWef5HXjdox3kGAOCc+0MADqDwAAAAANYTWAPQkn2FBhQezCHy2+1RZB+j7MffgzFiNDevAACcc38IQGMKD9pxowJsNfP6MfNvBwDycy8DAASi8KA+b7UDxCEUAQAA4BbPjOyk8ACYiQIQAACIRLgJQEMKDxjFTR0wK+sfANRibwcAglB40EbUG1xvszNK1GtiWeJeF5HHDAAAAIDwFB4AQH8KLgAAAK7xvMgOCg/qivoWOwAAAAAAzSk82E/rCvkoBInA/gEAddjX2cP8AaCRv6MPAAD+9/bxOVUZ48FuvnN+pGzjGGH+ZxuzZ2T8TaPnQsYx47fK53H0NTJS5fPaU/Y5lHEejB7zjGP2jKq/a4TRcxQOpPCgJpsgAABQwfmzjYCKLcwh4JJ1gcL8SSuAWSkGiTIH3GADwHPeX1/C7N/kZA4Bl6KuC54T2UjhAQAzi3hjCwDcZ/9mL3MIuGRdoAiFB/tEbFst0JBbxHWlugjrpvMOAOtE2L/JzRwCLlkXKEDhAdQQLSzNcpOQ5TgBAPjNvRx7mUPAJesCySk8YJRoG0i0wgDoK8KaZB0CgPUi7OEn9vKcoswh8weABhQeAAAAAAB8iVKEwgYKD2qxIMN6rhtOIswFb/YBwHoR9nAAgAAUHmwnlKon6znNetzc5pwCAEA/SjMAilB4AADfIjzsKrwAAADGivBsCBsoPIDcBKMAAAAAwKLwoBLNcxsKBCDCemotAoB1IuzfAACDKTyAvKIGohkfNjMeMwAA0I5nAgAKUHjASFFvKKMWCUA/EdYnaxEAAACwgsKDbYRQ9UU/x9GPDwAAAADoSuEB5KPsmIPzPJ6vPAAAAIBEFB7AbYJGAAAAACAJhQc1RHgLeavoxx6t9Ih2PJein897Mh87x4kwL6Jf9wAAAEAICg/gsShhY5TjAPpz/QMAAAAPKDyA54wOG0f/92FmEb7yAAAAAHhA4QERZAkTR5QObx+facqOLOcRssqyFgAAAABD/B19AEAyp8CxR7gv3IQ43l9fXJMAQDnub4Bz1gRIT+EBbHNk8eEGA7jl7ePT11QAwNM8WwCXrAtQmsIDosj69nTL4iPj7z8RwDKDrOsUADAP9yrAJesCTEXhAbRxfgOxJvx34wGs5SsPAOCS5wrgnDUBpqXwYL1om0al0KvK29MVfsMaleYgPFJlnQIAanBfApyzJsD0/ow+AAACiVbeuFnlFnMDAOb29vHpfgD4nzUB+EfhAbBHtIIAejDvAYBRhJrAJWsCcEbhAdEIEgGe48EGAOZi7wcuWReACwoPiEjpkYPzxMzMfwCgJ6EmcM7XXsANCg8AIC8POQBQn/0eOGdNAO5QeEBU3p6OzfkB1wEAcDzBJnDOmgA8oPAAAHLz0AMANdnjAYCVFB4QmbenY3Je4JvrAQA4grIDuGRdAJ6g8IDohImxOB8Qk4cfAACoy/0+8CSFBwCwjyIQAGhJsAmcsyYAKyg8IANhYgzOA8TmQQgA8rOfAwA7KDwgC2H7WMYf7nONAAAArSlBgZUUHgCPCHIhDw9EAJCXfRwA2EnhAZkI3oHIrFEAAEArSlBgA4UHZCNQ7Mt4Qz4ejAAAAGBKCg/ISAjfh3GG9Vw3AMAWXlgAABpQeEBWQsVjzTq+HjSpwlwGAIC83M8DGyk8yG/mTXDWUP5oxjUO5yKnKOdt5v0BAAAAJqTwYL0oQRZfnI+2jCe04VoCAJ7lJQUAoBGFB1QgWGzDOEI9AhQAAACYhsIDqhDW72P8oD3XFQAAsJaXloAdFB5QiXBxG+MGtXlgAgAAgCkoPKCa99cXAf6TjBUczzUGANzjxQQAoCGFB1QlZLzP+MBchCkAAABQ3t/RBwAc6P31Rch3hbID+rIWAQAZzfjc4J4N7pttXbAmkJDCgxrePj6n23SedRoXm9R8NyZrmSNUZ68AAB5xrwBjRXwutS5AKv6kFcxi5g3av9UB47kGAYDo3K8A52QJkJLCA2Yy42Y92+8F7ov4xhgAMJ7nBuCcNQHSUniwjYU/txmKjxl+Y3XOXz3OKQAQkXsUAChD4QEzq1gKVPxNQFu+8gAAAG6RKUBqCg+gRklQ4TeMJACmF9cpAHAS4R7UvQkAlPJ39AFAM28fn25WdzofvwgPH48438BW9gwAAAAoR+EBXBe1/BBQQn7vry+h1hUAAIBlkTlAAQoP4LHLDb9nUOlmAziKrzwAAACgFIUHsN61gLBFCSJ4HCPim/bmQn2+8gAAAAAaU3iwXcSwytu64xh3ICP7BgDMyz0AAJTzZ/QBAACTEjIAAAAADSk8AIC5RftaEQAAANhE4UE9git4nuuF0XzlAQAAADSi8AAgFgE4Iyj/AAAAID2FB/sIJgHYy14CAPsp7wEAFB4A0/JQDD+5JgBgLvZ+AChH4UFNblwBcvGVBwAAALCTwgMAiCFC6aEwBwAAgLQUHuwXIaC6RmgFt0W9PqKuJwAAkUW9twPIxnoK6Sk8AIA4IpReHnIAYB72fQAoReEBAAAAWUUK7CO8uAAATE3hQW2Rbv4hiqjXhQdkTiLMhfPrJMLxAMA1Ue/rnhVlj80+jkBb1gRITeFBG1FuVAGgldODjgceACKyPwEcxxoLaSk8AGbipo0sFOkAcJt7uvaMKXDJugApKTyozwYFwFb2EAAiefv4tDcdyPgCl6wJkM7f0QdAIe+vLzYCYBNv83ONfQWA2dkHx/BveQHnrAmQisKDObx9fNqUmJ4HZgCgKvc541V93jK3gHPWBAjPn7QCAOKqGp4AAAC/uf8HdlJ40FbkjUkLz8wiz//I6wYAAAAAaSg8AIDYlGIAAADAExQezCXyW+5wFPMeAIAj7Xk5wYsNAEBDCg/ac8MKPMt6wbNmnSuz/m4AAADYQOHBfLztzkzMdyoR/gMAQH3u+4EdFB4AAADANoJJACAQhQfHiH7T6613ZhB9nkdfJ4jJvAGAeuzvAEAjCg+AiqKXHQAAAADQmMKD40R/S0cgDONEXx+IzfwBgBjsycBRrC/ARgoP5qb0oCLzGmrwkAfATOx7AEADCg8A+vIwSwvmEQCMZS8GjmadATZQeHCsDJuTt+GpxHxmJhn2GADgefZ2AGAnhQcsi5CYGsxjqEPgA0Bk9imgF+sNsJLCg+PZnIAT6wGtmVMA0NfRe6+9HQDYQeEBJ96OJzPzFwAAgIoUocAKCg/6yLI5CY3JKMu8zbIOkE+1uVXt9wBQR689yl4IAGyk8AAA8hOMAMCxeu+19nbgnDUBeJLCg36ybE5Z3paHZckzX7Nc/zCaawWAiOxPQATWIuAJCg+4JkuIzNzMU/jJAxAAtDdyf7W3A5esC8ADCg/6sjFBG5nKDtc9PWWeb5mPHYCaIuxNEY4BiMW6ANyh8IBbMgXKAHzL+ACU8ZgBqC3S3hTpWIAYrAvADQoP+su0KSk9iCjTvMx0vVNLprmX6VgBqO/99SXk3hT1uIBxrAnAFQoPeCRTuEx95iM8L8MDUIZjBGAeGfalDMcI9KMMBS4oPBgj22YkZCaCbPMw23VOTZHnYeRjA2Au2QLDbMcLHM+aAPyj8IBnZQubqcX8g+0iPvxEPCYA5pO9OMh+/EBb1gRgWZa/ow+Aib2/vqQLcd8+Pm2edJftOlkWYS7xnOZkhOvJ9QHASBX3oUj7PDDe+TpnXYDpKDwAIst4c1bxIZo6Rpbtrg0ARphp/xFyApesCzAdhQdj+coDgN56vwVqzwCgF3vOt2tjke3ZE2jrcl2wJkBJboaIIeMm42GCo7kuoJ8jrjfXAwAAAHTlQZwYMga7yyLM4jiuCRhvzXVo7gMAAMBwHs6JQ8ALX1wLAAAAALDan9EHAP/LGpZmDaeJKet8ynr9AgAAAFCGwgNayBpSE8fbx6d5BAAAAADbeSOXeLKHvt50Zy1zHgAAAAB284UH8WQPT7OH1/SVfb5kv14BAAAAKEPhAUfIHmLTh3kCAAAAAM0oPIipwlvjwmzuqTA/KlynAAAAAJSh8CCuCmFqhVCb9irMiwrXJwAAAACl/B19AFDeKdwWEFOh6AAAAACAoHzhQWyVSgJh99wqnf9K1yUAAAAAZSg8iK9SuFop9OZ5lc57pesRAAAAgFIEV+RRKTReFsHxDMxZAAAAAOjGFx4wSrUwnJ+cXwAAAADoytu65FI1RPbmfB3mKAAAAAAM4QsPcqkaulYNyWdT9TxWve4AAAAAKEWIRU5Vg+VlES5nZD4CAAAAwHC+8CCnyiFs5fC8osrnq/J1BgAAAEA5wixyqxw2L4vAOTJzDwAAAABCEWiRW/XQ+UT4HMcMc858AwAAACAhoRb5zRBAnwiixzHPAAAAACA0oRY1zBRGL4tAuidzCwAAAABSEGxRx2zB9LIIp49kPgEAAABAKsItapkxpF4WQXUrs86fZTGHAAAAAEhPwEU9M4fWyyK43sKcMWcAAAAASE/IRU2zB9gnguzbzJEv5ggAAAAARQi6qEug/U2o/cWc+Mm8AAAAAKAQYRe1CbivmynoNgeum2kOAAAAADAFgRf1Cbzvqxh8O+f3VTznAAAAAExP6MUcBODrZArEndt1Mp1bAAAAAFhB8MU8BOP7RAjKncN9IpxDAAAAADiI8Iu5CMyP0yJMd36Oo+wAAAAAoDgBGPMRqjMTRQcAAAAAkxCEMS/FB9UpOwAAAACYyJ/RBwDDCIOpzPwGAAAAYDIKD+YmFKYi8xoAAACACSk8QDhMJeYzAAAAAJMSjME5/64HWSk6AAAAAJicLzzgnNCYjMxbAAAAAFB4wC/CYzIxXwEAAABgWRZ/0gru8yeuiErRAQAAAAA/+MID7hEqE5F5CQAAAAC/KDzgEeEykZiPAAAAAHCV4AzW8CeuGEXRAQAAAAB3+cID1hA6M4J5BwAAAAAPCdFgK197cDRFBwAAAAA8TZgGeyg9OIKiAwAAAABWE6pBC4oPWlF2AAAAAMAmgjVoSfHBVooOAAAAANhFwAZHUHzwLEUHAAAAADTxZ/QBQElCbJ5hngAAAABAM8I2OJqvPbik6AAAAACA5oRu0IviA0UHAAAAABxG+Aa9KT7mo+gAAAAAgMMJ4WAUxUd9ig4AAAAA6EYYB6MpPmpRcgAAAADAEII5iET5kZeiAwAAAACGEtBBRIqPPBQdAAAAABCCoA6iU37Eo+QAAAAAgHCEdpCF4mMsJQcAAAAAhCbAg4yUH/0oOgAAAAAgBUEeZKf8aEvBAQAAAAApCfagGgXIekoOAAAAAEhPyAfVKUB+U3AAAAAAQDlCP5jNjAWIggMAAAAAyhMCArVKEOUGAAAAAExJMAjcFrUIUWoAAAAAABeEhkAbLcoRRQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPzwH3RZYP+XyO+iAAAAAElFTkSuQmCC" alt="NTT DATA logo" /></div>
+      </div>
+      <p class="lead">La prima fase identifica i ruoli operativi nella supply chain. Solo dopo viene verificato se l'azienda è anche produttore ai fini EPR. Le domande successive si attivano soltanto se rilevanti per il ruolo individuato. Il PPWR distingue infatti tra fabbricante, importatore, distributore e fornitore, mentre il “produttore” EPR è il soggetto che mette a disposizione per la prima volta l’imballaggio o il prodotto imballato in uno Stato membro.</p>
+
+      <div class="card">
+        <div class="section-title">Informazioni azienda</div>
+        <div class="field">
+          <label for="company-name">Nome azienda</label>
+          <input id="company-name" type="text" placeholder="Inserisci il nome dell'azienda" oninput="updateCompanyName()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">1. Ruoli operativi nella supply chain</div>
+        <p class="small muted">Seleziona tutte le attività svolte dall'azienda.</p>
+        <div class="option-grid" id="roles-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">2. Canali e flussi rilevanti</div>
+        <div class="option-grid" id="channels-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">3. Verifica del produttore EPR</div>
+        <div class="question-block">
+          <h3>In quali casi l'azienda è il primo soggetto che mette a disposizione in uno Stato membro imballaggi o prodotti imballati?</h3>
+          <div class="option-grid" id="flows-grid"></div>
+          <p class="small muted">Se almeno un flusso è selezionato, il blocco EPR si attiva.</p>
+        </div>
+
+        <div style="height:14px"></div>
+        <div>
+          <h3>Quando l'azienda vende in un altro Stato membro, il destinatario è:</h3>
+          <label><input type="radio" name="recipient" value="end-user" /> utilizzatore finale</label><br />
+          <label><input type="radio" name="recipient" value="economic-operator" /> altro operatore economico</label><br />
+          <label><input type="radio" name="recipient" value="both" /> entrambi</label>
+        </div>
+
+        <div style="height:14px"></div>
+        <div>
+          <h3>L'azienda vende direttamente all'utilizzatore finale in altri Stati membri tramite e-commerce o altri contratti a distanza?</h3>
+          <label><input type="radio" name="distance-sales" value="yes" /> Sì</label><br />
+          <label><input type="radio" name="distance-sales" value="no" /> No</label>
+        </div>
+
+        <div style="height:14px"></div>
+        <div>
+          <h3>L'azienda è una microimpresa e utilizza imballaggi forniti da un fornitore stabilito nello stesso Stato membro?</h3>
+          <label><input type="radio" name="microenterprise" value="yes" /> Sì</label><br />
+          <label><input type="radio" name="microenterprise" value="no" /> No</label>
+        </div>
+      </div>
+
+            <div class="card">
+        <div class="section-title">5. Scoping servizi NTT DATA (opzionale)</div>
+        <p class="small muted">Queste domande aiutano a personalizzare la raccomandazione finale sui servizi advisory e tecnologici.</p>
+        <div class="service-scope-grid">
+          <div class="service-question">
+            <h4>Presenza geografica della compliance</h4>
+            <div class="stacked-options">
+              <label><input type="radio" name="service-footprint" value="single" /> Un solo Paese / perimetro limitato</label>
+              <label><input type="radio" name="service-footprint" value="multi" /> Più Paesi UE / perimetro multi-country</label>
+            </div>
+          </div>
+          <div class="service-question">
+            <h4>Maturità dei sistemi e dei dati</h4>
+            <div class="stacked-options">
+              <label><input type="radio" name="service-it" value="structured" /> ERP e dati già abbastanza strutturati</label>
+              <label><input type="radio" name="service-it" value="partial" /> Dati parzialmente strutturati</label>
+              <label><input type="radio" name="service-it" value="fragmented" /> Dati frammentati tra file, team e fornitori</label>
+            </div>
+          </div>
+          <div class="service-question">
+            <h4>Raccolta dati packaging</h4>
+            <div class="stacked-options">
+              <label><input type="radio" name="service-data" value="centralized" /> Centralizzata internamente</label>
+              <label><input type="radio" name="service-data" value="mixed" /> Mista tra sistemi interni e fornitori</label>
+              <label><input type="radio" name="service-data" value="supplier-driven" /> Fortemente dipendente da fornitori o dichiarazioni esterne</label>
+            </div>
+          </div>
+          <div class="service-question">
+            <h4>Orientamento tecnologico preferito</h4>
+            <div class="stacked-options">
+              <label><input type="radio" name="service-tech" value="erp" /> Estendere sistemi esistenti</label>
+              <label><input type="radio" name="service-tech" value="dashboard" /> Data model e dashboard dedicata</label>
+              <label><input type="radio" name="service-tech" value="market" /> Valutare un tool di mercato</label>
+              <label><input type="radio" name="service-tech" value="custom" /> Soluzione custom end-to-end</label>
+              <label><input type="radio" name="service-tech" value="undecided" /> Da definire</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-box" id="onboarding-summary"></div>
+
+      <div class="actions" style="margin-top:18px;">
+        <button class="btn-primary" onclick="startQuestionnaire()">Avvia screening →</button>
+      </div>
+    </section>
+
+    <section id="screen-questionnaire" class="hidden">
+      <div class="progress-wrap">
+        <div class="section-head">
+          <div class="section-head-left">
+            <div class="badge">PPWR Compliance Screening</div>
+            <div id="step-label" style="font-weight:700; margin-bottom:8px;"></div>
+          </div>
+          <div class="section-logo"><div class="powered-by">powered by</div><img src="data:image/png;base64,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" alt="NTT DATA logo" /></div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+
+      <div class="main-grid">
+        <div>
+          <div class="cat-header">
+            <div class="cat-code" id="cat-code"></div>
+            <div>
+              <h2 id="cat-title" style="margin-bottom:4px;"></h2>
+              <div class="muted small" id="cat-subtitle"></div>
+              <div class="muted small" id="cat-regulation" style="margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <div class="key-box">
+            <div class="section-title">Prescrizioni chiave verificate</div>
+            <ul id="key-attrs" class="small"></ul>
+          </div>
+
+          <div id="questions-container"></div>
+
+          <div class="actions">
+            <button class="btn-secondary" onclick="prevCategory()">← Indietro</button>
+            <span class="small muted" id="answered-counter"></span>
+            <button class="btn-primary" onclick="nextCategory()">Avanti →</button>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card">
+            <div class="section-title">Profilo selezionato</div>
+            <div class="profile-row"><span>Azienda</span><span id="profile-company"></span></div>
+            <div class="profile-row"><span>Ruoli</span><span id="profile-roles"></span></div>
+            <div class="profile-row"><span>Canali</span><span id="profile-channels"></span></div>
+            <div class="profile-row"><span>Flussi EPR</span><span id="profile-epr"></span></div>
+            <div class="profile-row"><span>Materiali</span><span id="profile-materials"></span></div>
+            <div style="padding-top:10px;"><button class="btn-secondary" style="width:100%;" onclick="goTo('screen-onboarding')">Modifica profilo</button></div>
+          </div>
+          <div class="card">
+            <div class="section-title">Riepilogo live</div>
+            <div id="live-summary"></div>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="showResults()">Vedi risultati →</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screen-results" class="hidden">
+      <div class="results-top">
+        <div class="badge">Risultati screening PPWR</div>
+        <div class="results-header-main">
+          <div class="results-header-left">
+            <h2>Gap Analysis — PPWR Compliance</h2>
+            <div id="result-profile-chips" class="chips"></div>
+            <div class="results-actions-row">
+              <button class="btn-primary" onclick="exportExecutivePDF()">Esporta vista executive PDF</button>
+              <button class="btn-secondary" onclick="toggleEmailPanel()">Invia per email</button>
+              <button class="btn-secondary" onclick="restartAll()">← Nuovo screening</button>
+            </div>
+          </div>
+          <div class="section-logo">
+            <div class="powered-by">powered by</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABjwAAAG2CAYAAADLFS87AAAbP0lEQVR4nO3dW3KkuhIFUNzRQ/OIPBCPyHPz+XDXcblcL0BImam1Iu7njUMJIcHe4F4WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIKSX0QcArPD28dntv/X+Gn99MB4AAAAAwD8CPIioZ5C/1ojg33gAAAAAAA8I6iCCyIH+I0cE/sYDAAAAAFhJMAcjZA70H9kS+BsPAAAAAGAnQRz0UjnUv+Ve2G88AAAAAICGhG9wpBlD/VveX1+MxxnlBwAAAAA0JXCDIwj2eZbiAwAAAACaELRBK0oO9lJ+AAAAAMBmwjXYS9FBa4oPAAAAAFhNqAZbKTo4muIDAAAAAJ4mTIO1FB30pvgAAAAAgIeEaPAsRQejKT4AAAAA4CbhGTyi6CASpQcAAAAAXCU4g3uUHUSl+AAAAACAHwRmcI2igywUHwAAAACwLMuy/Bl9ABCOsoNMzFcAAAAAWJbFFx7wTXBMdr72AAAAAGBivvCAZVF2UIN5DAAAAMDEvA3M3ATEVOVrDwAAAAAm4wsP5qXsoDLzGwAAAIDJKDyYkzCYGZjnAAAAAEzEnzxhLgJgZuVPXAEAAABQnC88mIeyg5mZ/wAAAAAUp/BgDsJecB0AAAAAUJrCg/qEvPDN9QAAAABAUQoPahPuwm+uCwAAAAAK8o/YUpNAFx7zD5kDAAAAUIiwi3qUHbCO4gMAAACAAvxJK2pRdsB6rhsAAAAAClB4UIfQFrZz/QAAAACQnMKDGoS1sJ/rCAAAAIDEFB7kJ6SFdlxPAAAAACSl8CA34Sy057oCAAAAICGFB3kJZQEAAAAA+EfhAcBvCkUAAAAAknkZfQCwiTD22/vr7+vY+DzP+N13bXwAAAAAICBBFvnMHEY/Ez7PPD5bGdf7lB4AAAAAJCDEIpfZQue1QfNs49OSsb5P6QEAAABAcAIs8pglYN4aLM8yPkcy9vcpPQAAAAAITHhFDjMEynvC5BnGpxfn4T6lBwAAAABB/Rl9ADC999cXIXsge8Zz77kEAAAAADZTeBBf1UBfOF5X5XNb9XoEAAAAIL2agRx1VAxXWwbhFccnCufpvqqFDgAAAABpCayIq1pI3DogrjY+ESk97lN6AAAAABCIP2lFTNXCYWVHznC85ThX/jNXAAAAABCAwgOOJOT+choDY1FrTmQs3gAAAAAoq0boRi1VQtSjQu1M43NvDKr8jj0yjcE9VQocAAAAAFLzhQexCIDvyzQ+j8YgU0h+1LhnGoN7Ms1LAAAAAMpSeEBLlf5c0R7PjoGxMmcAAAAAoBGFB3Fkf0v86NA6y/isHYcsYf/R459lHG7JMj8BAAAAKEvhQQzZw9LsYXUrW8fB+H3JPg7Zr2MAAAAAUlN4wF49QuoMQfLeccgQ9vc4DxnGAQAAAAACUngwXoYw/xZlx5dW45Ah7Fd63JdhvgIAAABQksIDtsocSrfUehyM6xfjAAAAAACrKDwYK+vb4L3C6Ojjc9Q4RA/7e52X6ONwS/R5CwAAAEBJCg/GyRqKZg2hySnrfMt6fQMAAACQlsID1ugZPkcPjI8ei+hBf8/zE30sAAAAACAAhQdjRA/zrxE6f+s1Fsb8W8axyHidAwAAAJCWwgOe0TtsjhwU9x6LjEH/UYwFAAAAANwkPKO/yGH+NSNC5shjZDx+Mh6PKWrGWDtPnCcAAAAgub+jDwBCEwD+NGo83l9f0oX8RzIeXLN3Tlz7/1sDAQAAgEQEGfSVKaQdFfRFHaMIwaex+SnqeFwTYf5U1GsOzH7+Rl9rz47/6OPkeM/MBfNgDhHXZXMvhohzYw/zaoxo88g8mIP7nLiirQnwgC884BqLORBZ7xv903/P2ggAsd26R7CHs4Yvf4Fz1gSSUXjQjyb+sahjFGUji/qnnN4+PoeMUdTxuGbUGFUz+nwrPgAgp/N7CPs4W5hDwLnLZ1PrAoH8GX0AEI5FmkzM13mMLjvORToWAGCdt4/P//8HW5hDwCVrAoEoPOgjy6InPP4t2phEO54IsoxJlnUgoohj54YWAPKzn7OXOQScU4gSgMIDTkaHxjaD3Jw/jhJ9bkU/PgDgMeEUe5lDwCVrAoMoPDieBS6v0SXQLVGPa6QsY2I9WCfLeGU5TgDgPqE1e5lDwDlrAgMoPGBZ8oTFcI95XEu2m8JsxwsA3GZfZy9zCDhnTaAjhQfHyrCgRQiJI45ThHG5J/rxwYwirmUAwDb2dfYyh4BzvvagE4UHQCsRNu4MRVCEcYrOGAEAEbgnYS9zCLhkXeBgCg/mliEcHiHLuGQ5zt6MS27Zb/6yHz8A8JO9nb3MIeCSdYEDKTw4jsULuMX6UJvzCwC12NvZyxwCLlkXOIjCg3lFeQveAl9LlPMZZX6zTpT500Kl3wIA2NvZzxwCoAOFB8eIfiMjDL4t29hkO96ejA0AAC1Ff84jPnMIOGdN4AAKDwDGcGPzU8XxqPibAGB29ncAWrKv0JjCg/l4652ZmO8AAEAkwk0ADqTwoD03L3kJx+nNelGfcwwA9djfAWjJvkJDCg/mEi3Qt6C34bzeF218+C3anGmt+u8DAGAd94cAHEThAQAAAKwjsAagJfsKjSg8aCvy4uQtd2YWef5HXjdox3kGAOCc+0MADqDwAAAAANYTWAPQkn2FBhQezCHy2+1RZB+j7MffgzFiNDevAACcc38IQGMKD9pxowJsNfP6MfNvBwDycy8DAASi8KA+b7UDxCEUAQAA4BbPjOyk8ACYiQIQAACIRLgJQEMKDxjFTR0wK+sfANRibwcAglB40EbUG1xvszNK1GtiWeJeF5HHDAAAAIDwFB4AQH8KLgAAAK7xvMgOCg/qivoWOwAAAAAAzSk82E/rCvkoBInA/gEAddjX2cP8AaCRv6MPAAD+9/bxOVUZ48FuvnN+pGzjGGH+ZxuzZ2T8TaPnQsYx47fK53H0NTJS5fPaU/Y5lHEejB7zjGP2jKq/a4TRcxQOpPCgJpsgAABQwfmzjYCKLcwh4JJ1gcL8SSuAWSkGiTIH3GADwHPeX1/C7N/kZA4Bl6KuC54T2UjhAQAzi3hjCwDcZ/9mL3MIuGRdoAiFB/tEbFst0JBbxHWlugjrpvMOAOtE2L/JzRwCLlkXKEDhAdQQLSzNcpOQ5TgBAPjNvRx7mUPAJesCySk8YJRoG0i0wgDoK8KaZB0CgPUi7OEn9vKcoswh8weABhQeAAAAAAB8iVKEwgYKD2qxIMN6rhtOIswFb/YBwHoR9nAAgAAUHmwnlKon6znNetzc5pwCAEA/SjMAilB4AADfIjzsKrwAAADGivBsCBsoPIDcBKMAAAAAwKLwoBLNcxsKBCDCemotAoB1IuzfAACDKTyAvKIGohkfNjMeMwAA0I5nAgAKUHjASFFvKKMWCUA/EdYnaxEAAACwgsKDbYRQ9UU/x9GPDwAAAADoSuEB5KPsmIPzPJ6vPAAAAIBEFB7AbYJGAAAAACAJhQc1RHgLeavoxx6t9Ih2PJein897Mh87x4kwL6Jf9wAAAEAICg/gsShhY5TjAPpz/QMAAAAPKDyA54wOG0f/92FmEb7yAAAAAHhA4QERZAkTR5QObx+facqOLOcRssqyFgAAAABD/B19AEAyp8CxR7gv3IQ43l9fXJMAQDnub4Bz1gRIT+EBbHNk8eEGA7jl7ePT11QAwNM8WwCXrAtQmsIDosj69nTL4iPj7z8RwDKDrOsUADAP9yrAJesCTEXhAbRxfgOxJvx34wGs5SsPAOCS5wrgnDUBpqXwYL1om0al0KvK29MVfsMaleYgPFJlnQIAanBfApyzJsD0/ow+AAACiVbeuFnlFnMDAOb29vHpfgD4nzUB+EfhAbBHtIIAejDvAYBRhJrAJWsCcEbhAdEIEgGe48EGAOZi7wcuWReACwoPiEjpkYPzxMzMfwCgJ6EmcM7XXsANCg8AIC8POQBQn/0eOGdNAO5QeEBU3p6OzfkB1wEAcDzBJnDOmgA8oPAAAHLz0AMANdnjAYCVFB4QmbenY3Je4JvrAQA4grIDuGRdAJ6g8IDohImxOB8Qk4cfAACoy/0+8CSFBwCwjyIQAGhJsAmcsyYAKyg8IANhYgzOA8TmQQgA8rOfAwA7KDwgC2H7WMYf7nONAAAArSlBgZUUHgCPCHIhDw9EAJCXfRwA2EnhAZkI3oHIrFEAAEArSlBgA4UHZCNQ7Mt4Qz4ejAAAAGBKCg/ISAjfh3GG9Vw3AMAWXlgAABpQeEBWQsVjzTq+HjSpwlwGAIC83M8DGyk8yG/mTXDWUP5oxjUO5yKnKOdt5v0BAAAAJqTwYL0oQRZfnI+2jCe04VoCAJ7lJQUAoBGFB1QgWGzDOEI9AhQAAACYhsIDqhDW72P8oD3XFQAAsJaXloAdFB5QiXBxG+MGtXlgAgAAgCkoPKCa99cXAf6TjBUczzUGANzjxQQAoCGFB1QlZLzP+MBchCkAAABQ3t/RBwAc6P31Rch3hbID+rIWAQAZzfjc4J4N7pttXbAmkJDCgxrePj6n23SedRoXm9R8NyZrmSNUZ68AAB5xrwBjRXwutS5AKv6kFcxi5g3av9UB47kGAYDo3K8A52QJkJLCA2Yy42Y92+8F7ov4xhgAMJ7nBuCcNQHSUniwjYU/txmKjxl+Y3XOXz3OKQAQkXsUAChD4QEzq1gKVPxNQFu+8gAAAG6RKUBqCg+gRklQ4TeMJACmF9cpAHAS4R7UvQkAlPJ39AFAM28fn25WdzofvwgPH48438BW9gwAAAAoR+EBXBe1/BBQQn7vry+h1hUAAIBlkTlAAQoP4LHLDb9nUOlmAziKrzwAAACgFIUHsN61gLBFCSJ4HCPim/bmQn2+8gAAAAAaU3iwXcSwytu64xh3ICP7BgDMyz0AAJTzZ/QBAACTEjIAAAAADSk8AIC5RftaEQAAANhE4UE9git4nuuF0XzlAQAAADSi8AAgFgE4Iyj/AAAAID2FB/sIJgHYy14CAPsp7wEAFB4A0/JQDD+5JgBgLvZ+AChH4UFNblwBcvGVBwAAALCTwgMAiCFC6aEwBwAAgLQUHuwXIaC6RmgFt0W9PqKuJwAAkUW9twPIxnoK6Sk8AIA4IpReHnIAYB72fQAoReEBAAAAWUUK7CO8uAAATE3hQW2Rbv4hiqjXhQdkTiLMhfPrJMLxAMA1Ue/rnhVlj80+jkBb1gRITeFBG1FuVAGgldODjgceACKyPwEcxxoLaSk8AGbipo0sFOkAcJt7uvaMKXDJugApKTyozwYFwFb2EAAiefv4tDcdyPgCl6wJkM7f0QdAIe+vLzYCYBNv83ONfQWA2dkHx/BveQHnrAmQisKDObx9fNqUmJ4HZgCgKvc541V93jK3gHPWBAjPn7QCAOKqGp4AAAC/uf8HdlJ40FbkjUkLz8wiz//I6wYAAAAAaSg8AIDYlGIAAADAExQezCXyW+5wFPMeAIAj7Xk5wYsNAEBDCg/ac8MKPMt6wbNmnSuz/m4AAADYQOHBfLztzkzMdyoR/gMAQH3u+4EdFB4AAADANoJJACAQhQfHiH7T6613ZhB9nkdfJ4jJvAGAeuzvAEAjCg+AiqKXHQAAAADQmMKD40R/S0cgDONEXx+IzfwBgBjsycBRrC/ARgoP5qb0oCLzGmrwkAfATOx7AEADCg8A+vIwSwvmEQCMZS8GjmadATZQeHCsDJuTt+GpxHxmJhn2GADgefZ2AGAnhQcsi5CYGsxjqEPgA0Bk9imgF+sNsJLCg+PZnIAT6wGtmVMA0NfRe6+9HQDYQeEBJ96OJzPzFwAAgIoUocAKCg/6yLI5CY3JKMu8zbIOkE+1uVXt9wBQR689yl4IAGyk8AAA8hOMAMCxeu+19nbgnDUBeJLCg36ybE5Z3paHZckzX7Nc/zCaawWAiOxPQATWIuAJCg+4JkuIzNzMU/jJAxAAtDdyf7W3A5esC8ADCg/6sjFBG5nKDtc9PWWeb5mPHYCaIuxNEY4BiMW6ANyh8IBbMgXKAHzL+ACU8ZgBqC3S3hTpWIAYrAvADQoP+su0KSk9iCjTvMx0vVNLprmX6VgBqO/99SXk3hT1uIBxrAnAFQoPeCRTuEx95iM8L8MDUIZjBGAeGfalDMcI9KMMBS4oPBgj22YkZCaCbPMw23VOTZHnYeRjA2Au2QLDbMcLHM+aAPyj8IBnZQubqcX8g+0iPvxEPCYA5pO9OMh+/EBb1gRgWZa/ow+Aib2/vqQLcd8+Pm2edJftOlkWYS7xnOZkhOvJ9QHASBX3oUj7PDDe+TpnXYDpKDwAIst4c1bxIZo6Rpbtrg0ARphp/xFyApesCzAdhQdj+coDgN56vwVqzwCgF3vOt2tjke3ZE2jrcl2wJkBJboaIIeMm42GCo7kuoJ8jrjfXAwAAAHTlQZwYMga7yyLM4jiuCRhvzXVo7gMAAMBwHs6JQ8ALX1wLAAAAALDan9EHAP/LGpZmDaeJKet8ynr9AgAAAFCGwgNayBpSE8fbx6d5BAAAAADbeSOXeLKHvt50Zy1zHgAAAAB284UH8WQPT7OH1/SVfb5kv14BAAAAKEPhAUfIHmLTh3kCAAAAAM0oPIipwlvjwmzuqTA/KlynAAAAAJSh8CCuCmFqhVCb9irMiwrXJwAAAACl/B19AFDeKdwWEFOh6AAAAACAoHzhQWyVSgJh99wqnf9K1yUAAAAAZSg8iK9SuFop9OZ5lc57pesRAAAAgFIEV+RRKTReFsHxDMxZAAAAAOjGFx4wSrUwnJ+cXwAAAADoytu65FI1RPbmfB3mKAAAAAAM4QsPcqkaulYNyWdT9TxWve4AAAAAKEWIRU5Vg+VlES5nZD4CAAAAwHC+8CCnyiFs5fC8osrnq/J1BgAAAEA5wixyqxw2L4vAOTJzDwAAAABCEWiRW/XQ+UT4HMcMc858AwAAACAhoRb5zRBAnwiixzHPAAAAACA0oRY1zBRGL4tAuidzCwAAAABSEGxRx2zB9LIIp49kPgEAAABAKsItapkxpF4WQXUrs86fZTGHAAAAAEhPwEU9M4fWyyK43sKcMWcAAAAASE/IRU2zB9gnguzbzJEv5ggAAAAARQi6qEug/U2o/cWc+Mm8AAAAAKAQYRe1CbivmynoNgeum2kOAAAAADAFgRf1Cbzvqxh8O+f3VTznAAAAAExP6MUcBODrZArEndt1Mp1bAAAAAFhB8MU8BOP7RAjKncN9IpxDAAAAADiI8Iu5CMyP0yJMd36Oo+wAAAAAoDgBGPMRqjMTRQcAAAAAkxCEMS/FB9UpOwAAAACYyJ/RBwDDCIOpzPwGAAAAYDIKD+YmFKYi8xoAAACACSk8QDhMJeYzAAAAAJMSjME5/64HWSk6AAAAAJicLzzgnNCYjMxbAAAAAFB4wC/CYzIxXwEAAABgWRZ/0gru8yeuiErRAQAAAAA/+MID7hEqE5F5CQAAAAC/KDzgEeEykZiPAAAAAHCV4AzW8CeuGEXRAQAAAAB3+cID1hA6M4J5BwAAAAAPCdFgK197cDRFBwAAAAA8TZgGeyg9OIKiAwAAAABWE6pBC4oPWlF2AAAAAMAmgjVoSfHBVooOAAAAANhFwAZHUHzwLEUHAAAAADTxZ/QBQElCbJ5hngAAAABAM8I2OJqvPbik6AAAAACA5oRu0IviA0UHAAAAABxG+Aa9KT7mo+gAAAAAgMMJ4WAUxUd9ig4AAAAA6EYYB6MpPmpRcgAAAADAEII5iET5kZeiAwAAAACGEtBBRIqPPBQdAAAAABCCoA6iU37Eo+QAAAAAgHCEdpCF4mMsJQcAAAAAhCbAg4yUH/0oOgAAAAAgBUEeZKf8aEvBAQAAAAApCfagGgXIekoOAAAAAEhPyAfVKUB+U3AAAAAAQDlCP5jNjAWIggMAAAAAyhMCArVKEOUGAAAAAExJMAjcFrUIUWoAAAAAABeEhkAbLcoRRQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPzwH3RZYP+XyO+iAAAAAElFTkSuQmCC" alt="NTT DATA logo" />
+          </div>
+        </div>
+      </div>
+
+      <div id="email-panel" class="mail-panel hidden">
+        <div class="section-title">Invio per email</div>
+        <p class="small muted">Prepara una mail con oggetto e testo già compilati. In un file HTML eseguito solo nel browser non è possibile allegare automaticamente un PDF a un client email senza un backend o un servizio esterno; il pulsante apre quindi una bozza email e ti chiede di allegare il PDF esportato.</p>
+        <div class="mail-grid">
+          <div class="field">
+            <label for="email-to">Destinatario</label>
+            <input id="email-to" type="email" placeholder="cliente@azienda.com" />
+          </div>
+          <div class="field">
+            <label for="email-cc">Cc</label>
+            <input id="email-cc" type="text" placeholder="team@azienda.com" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="email-subject">Oggetto</label>
+          <input id="email-subject" type="text" />
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="email-body">Testo email</label>
+          <textarea id="email-body"></textarea>
+        </div>
+        <div class="actions" style="margin-top:14px;">
+          <button class="btn-primary" onclick="openEmailDraft()">Apri bozza email</button>
+          <button class="btn-secondary" onclick="exportExecutivePDF()">Esporta prima il PDF</button>
+        </div>
+        <div class="mail-note">Suggerimento: esporta prima il PDF e poi allegalo manualmente alla bozza email.</div>
+      </div>
+
+      <div id="executive-pdf-area">
+      <div class="executive-grid">
+        <div class="executive-hero">
+          <div class="eyebrow">Executive view</div>
+          <h3 id="executive-headline">Valutazione in corso</h3>
+          <p id="executive-summary-text">Sintesi finale per il cliente.</p>
+        </div>
+        <div class="executive-kpis">
+          <div class="kpi-card">
+            <div class="kpi-label">Aree considerate</div>
+            <div class="kpi-value" id="kpi-considered">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Aree non considerate</div>
+            <div class="kpi-value" id="kpi-na">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Priorità immediate</div>
+            <div class="kpi-value" id="kpi-priority">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ruolo EPR</div>
+            <div class="kpi-value" id="kpi-epr">No</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="executive-block">
+        <div class="section-title">Messaggi chiave per il cliente</div>
+        <ul class="executive-list" id="executive-messages"></ul>
+      </div>
+
+      <div class="executive-block">
+        <div class="section-title">Priorità di azione</div>
+        <div class="priority-list" id="executive-priorities"></div>
+      </div>
+
+      <div class="executive-obligations-wrap">
+        <div class="executive-obligations-head">
+          <div>
+            <div class="section-title">Vista executive sugli 8 obblighi del produttore</div>
+            <p>Il riepilogo seguente traduce le risposte del questionario in una vista sintetica e leggibile per il cliente, organizzata secondo gli 8 obblighi chiave del produttore.</p>
+          </div>
+        </div>
+        <div class="obligation-grid" id="executive-obligations"></div>
+      </div>
+
+      <div class="service-recommendation-wrap">
+        <div class="service-recommendation-head">
+          <div>
+            <div class="section-title">Come NTT DATA può supportarti</div>
+            <p>La raccomandazione combina l’esito dello screening PPWR con alcuni indicatori di maturità organizzativa e tecnologica, per suggerire il mix di servizi più adatto.</p>
+          </div>
+        </div>
+        <div class="service-grid" id="service-recommendations"></div>
+        <div class="executive-block" style="margin-bottom:0; padding:16px 0 0; border:none;">
+          <div class="section-title">Percorso progettuale consigliato</div>
+          <div class="phase-strip" id="service-phases"></div>
+          <div class="service-note" id="service-note"></div>
+        </div>
+      </div>
+
+      <div class="overall-card">
+        <div>
+          <div class="section-title">Livello di conformità stimato</div>
+          <div id="overall-label"></div>
+          <div class="overall-pct" id="overall-pct"></div>
+          <div class="small muted">degli obblighi presidiati</div>
+        </div>
+        <div class="stats">
+          <div class="stat-row"><strong id="critical-count" style="color:var(--red)"></strong><span class="muted">gap critici</span></div>
+          <div class="stat-row"><strong id="partial-count" style="color:var(--yellow)"></strong><span class="muted">gap parziali</span></div>
+          <div class="stat-row"><strong id="complete-count" style="color:var(--green)"></strong><span class="muted">aree conformi</span></div>
+        </div>
+      </div>
+
+      </div>
+
+      <div class="section-title">Conformità per area</div>
+      <div id="results-by-category"></div>
+      <p class="small muted" style="margin-top:24px;">Struttura iniziale aggiornata per distinguere ruoli supply chain e produttore EPR. Il PPWR attribuisce obblighi distinti a fabbricanti, importatori, distributori e fornitori, mentre il ruolo di produttore EPR dipende dalla prima messa a disposizione sul territorio di uno Stato membro.</p>
+    </section>
+  </div>
+
+  <script>
+    const ROLE_OPTIONS = [
+      { id: 'supplier', label: 'Fornitore', desc: 'Fornisce materiali, componenti o imballaggi ad altri operatori.' },
+      { id: 'manufacturer', label: 'Fabbricante', desc: 'Produce imballaggi o prodotti imballati oppure li commercializza con proprio nome o marchio.' },
+      { id: 'importer', label: 'Importatore', desc: 'Introduce nell’UE imballaggi o prodotti imballati provenienti da paesi terzi.' },
+      { id: 'distributor', label: 'Distributore', desc: 'Rende disponibile sul mercato un prodotto già immesso da altri, senza modifiche rilevanti.' }
+    ];
+
+    const CHANNEL_OPTIONS = [
+      { id: 'horeca', label: 'HoReCa', desc: 'Alberghiero, ristorazione, catering, take-away.' },
+      { id: 'ecommerce', label: 'E-commerce', desc: 'Vendita a distanza con consegna al cliente.' },
+      { id: 'b2b', label: 'B2B', desc: 'Forniture tra operatori economici.' },
+      { id: 'retail', label: 'Retail', desc: 'Vendita tramite negozi o GDO.' },
+      { id: 'servicePackaging', label: 'Imballaggi di servizio', desc: 'Riempimento o consegna presso il punto vendita.' }
+    ];
+
+    const FLOW_OPTIONS = [
+      { id: 'emptyPackaging', label: 'Imballaggi vuoti' },
+      { id: 'packedOwnBrand', label: 'Prodotti imballati con proprio nome o marchio' },
+      { id: 'importedGoods', label: 'Prodotti o imballaggi importati da paesi extra-UE' },
+      { id: 'distanceSales', label: 'Vendite a distanza all’utilizzatore finale' },
+      { id: 'servicePlaced', label: 'Imballaggi di servizio o riempiti al punto vendita' }
+    ];
+
+    const PACKAGING_MATERIALS = [
+      { id: 'plastic', label: 'Plastica' },
+      { id: 'paper', label: 'Carta/Cartone' },
+      { id: 'glass', label: 'Vetro' },
+      { id: 'metal', label: 'Metallo' }
+    ];
+
+    const INTRO_CATEGORIES = [
+      { code: 'A', title: 'Perimetro & Ruolo nella Filiera', total: 8 },
+      { code: 'B', title: 'Prescrizioni di Sostenibilità', total: 14 },
+      { code: 'C', title: 'Riutilizzo & Ricarica', total: 10 },
+      { code: 'D', title: 'Etichettatura & Informazione', total: 7 },
+      { code: 'E', title: 'Responsabilità Estesa del Produttore (EPR)', total: 12 },
+      { code: 'F', title: 'Sistemi di Deposito Cauzionale (DRS)', total: 6 },
+      { code: 'G', title: 'Conformità Operativa & Governance', total: 9 }
+    ];
+
+    const profile = {
+      companyName: '',
+      roles: { supplier: false, manufacturer: false, importer: false, distributor: false },
+      channels: { horeca: false, ecommerce: false, b2b: false, retail: false, servicePackaging: false },
+      flows: { emptyPackaging: false, packedOwnBrand: false, importedGoods: false, distanceSales: false, servicePlaced: false },
+      materials: [],
+      recipient: null,
+      distanceSalesCrossBorder: null,
+      microenterprise: null,
+      epr: { isProducer: false, producerFlows: [] },
+      serviceScope: {
+        footprint: null,
+        itMaturity: null,
+        dataLandscape: null,
+        techPreference: null
+      }
+    };
+
+    const MATURITY = {
+      complete: { label: 'Conforme', points: 0 },
+      partial: { label: 'Parziale', points: 1 },
+      absent: { label: 'Non gestito', points: 2 },
+      no_answer: { label: 'No risposta', points: null }
+    };
+
+    const CATEGORIES = [
+      {
+        id: 'scope', code: 'A', title: 'Perimetro & Ruolo nella Filiera', subtitle: 'Identificazione del ruolo aziendale e degli obblighi applicabili',
+        regulation: 'Art. 2, Art. 3 PPWR',
+        keyAttributes: [
+          'Ruoli operativi nella supply chain',
+          'Definizione del produttore ai fini EPR',
+          'Tipi di imballaggio e canali di vendita',
+          'Stati membri in cui avviene la prima messa a disposizione'
+        ],
+        questions: [
+          { id: 'scope_map', text: 'L’azienda ha mappato le proprie attività distinguendo tra fornitore, fabbricante, importatore e distributore?', hint: 'Il tool deve qualificare i ruoli operativi prima di verificare il ruolo di produttore EPR.', ref: 'Art. 3 PPWR', when: p => hasAnyRole(p), tag: 'mandatory' },
+          { id: 'scope_types', text: 'L’azienda ha censito le tipologie di imballaggio utilizzate o immesse sul mercato (vendita, servizio, trasporto, e-commerce)?', hint: 'La classificazione corretta è necessaria per attivare le sezioni rilevanti.', ref: 'Art. 3; Allegati PPWR', when: p => hasAnyRole(p), tag: 'mandatory' },
+          { id: 'scope_ms', text: 'L’azienda sa in quali Stati membri avviene la prima messa a disposizione dei singoli flussi?', hint: 'Serve per la valutazione del ruolo di produttore EPR Stato per Stato.', ref: 'Art. 3; Art. 44 PPWR', when: p => hasAnyRole(p), tag: 'mandatory' },
+          { id: 'scope_supplier_docs', text: 'Il fornitore dispone delle informazioni tecniche da trasmettere al fabbricante?', hint: 'Il fornitore deve supportare il fabbricante con documentazione e dati.', ref: 'Art. 16 PPWR', when: p => p.roles.supplier, tag: 'mandatory' },
+          { id: 'scope_brand', text: 'L’azienda distingue i casi in cui opera con proprio marchio rispetto a quelli in cui distribuisce un marchio altrui?', hint: 'Questa distinzione incide sulla qualificazione del ruolo e sulla possibile responsabilità EPR.', ref: 'FAQ sez. definizioni', when: p => p.roles.manufacturer || p.roles.distributor, tag: 'mandatory' }
+        ]
+      },
+      {
+        id: 'sustainability', code: 'B', title: 'Prescrizioni di Sostenibilità', subtitle: 'Sostanze, riciclabilità, contenuto riciclato',
+        regulation: 'Art. 5, 6, 7 PPWR',
+        keyAttributes: [
+          'Sostanze di preoccupazione',
+          'PFAS food-contact',
+          'Riciclabilità',
+          'Contenuto riciclato nella plastica'
+        ],
+        questions: [
+          { id: 'sust_metals', text: 'L’azienda verifica il rispetto del limite per piombo, cadmio, mercurio e cromo esavalente?', hint: 'Il controllo è rilevante per chi immette sul mercato imballaggi o prodotti imballati.', ref: 'Art. 5(4) PPWR', when: p => p.roles.manufacturer || p.roles.importer, tag: 'mandatory' },
+          { id: 'sust_pfas', text: 'Gli imballaggi a contatto con alimenti sono stati valutati per la presenza di PFAS?', hint: 'Dal 12 agosto 2026 si applicano limiti specifici per PFAS negli imballaggi food-contact.', ref: 'Art. 5(5) PPWR', when: p => p.roles.manufacturer || p.roles.importer || p.channels.horeca, tag: 'mandatory' },
+          { id: 'sust_recyclability', text: 'Gli imballaggi sono stati valutati secondo criteri di design for recycling?', hint: 'I requisiti di riciclabilità incidono sulla possibilità di immissione sul mercato.', ref: 'Art. 6 PPWR', when: p => p.roles.manufacturer || p.roles.importer, tag: 'mandatory' },
+          { id: 'sust_recycled', text: 'Per gli imballaggi in plastica sono state verificate le future soglie di contenuto riciclato?', hint: 'La domanda è rilevante quando sono presenti imballaggi in plastica.', ref: 'Art. 7 PPWR', when: p => (p.roles.manufacturer || p.roles.importer) && p.materials.includes('plastic'), tag: 'mandatory' },
+          { id: 'sust_docs', text: 'Esiste documentazione tecnica che dimostra la conformità alle prescrizioni di sostenibilità?', hint: 'La documentazione tecnica è centrale per fabbricanti e importatori.', ref: 'Allegato VII PPWR', when: p => p.roles.manufacturer || p.roles.importer, tag: 'mandatory' }
+        ]
+      },
+      {
+        id: 'reuse', code: 'C', title: 'Riutilizzo & Ricarica', subtitle: 'Riutilizzo, refill, sistemi di restituzione',
+        regulation: 'Art. 11, 27, 29 e seguenti PPWR',
+        keyAttributes: [
+          'Riutilizzo nel take-away e HoReCa',
+          'Refill',
+          'Riutilizzo B2B',
+          'Imballaggi e-commerce'
+        ],
+        questions: [
+          { id: 'reuse_horeca', text: 'L’azienda opera nel canale HoReCa con imballaggi da asporto o consumo immediato?', hint: 'Questo attiva domande specifiche su riutilizzo e refill.', ref: 'Art. 29 PPWR', when: p => p.channels.horeca, tag: 'mandatory' },
+          { id: 'reuse_refill', text: 'L’azienda offre o valuta sistemi di refill con contenitori del cliente?', hint: 'La domanda è rilevante soprattutto per distributori finali e HoReCa.', ref: 'Art. 32-33 PPWR', when: p => p.roles.distributor || p.channels.horeca, tag: 'mandatory' },
+          { id: 'reuse_b2b', text: 'L’azienda gestisce consegne ripetute B2B con imballaggi di trasporto riutilizzabili?', hint: 'Rilevante per flussi logistici e packaging di trasporto.', ref: 'Art. 29 PPWR', when: p => p.channels.b2b && (p.roles.manufacturer || p.roles.importer || p.roles.distributor), tag: 'mandatory' },
+          { id: 'reuse_ecom', text: 'L’azienda vende tramite e-commerce con imballaggi di spedizione?', hint: 'Il PPWR contiene obblighi e target specifici per e-commerce.', ref: 'Art. 29 PPWR', when: p => p.channels.ecommerce, tag: 'mandatory' }
+        ]
+      },
+      {
+        id: 'labelling', code: 'D', title: 'Etichettatura & Informazione', subtitle: 'Etichettatura armonizzata e informazioni al consumatore',
+        regulation: 'Art. 12 PPWR',
+        keyAttributes: [
+          'Materiale e raccolta differenziata',
+          'Informazioni digitali',
+          'Indicazione di riutilizzabilità',
+          'Segni DRS'
+        ],
+        questions: [
+          { id: 'label_materials', text: 'Gli imballaggi riportano informazioni coerenti sul materiale e sulla raccolta differenziata?', hint: 'L’etichettatura armonizzata riguarda in modo diretto i soggetti che immettono imballaggi sul mercato.', ref: 'Art. 12 PPWR', when: p => p.roles.manufacturer || p.roles.importer || p.roles.distributor, tag: 'mandatory' },
+          { id: 'label_reusable', text: 'Gli imballaggi riutilizzabili sono identificati come tali?', hint: 'La domanda si attiva solo se sono presenti flussi di riutilizzo.', ref: 'Art. 12(2) PPWR', when: p => p.channels.horeca || p.channels.ecommerce || p.channels.b2b, tag: 'mandatory' },
+          { id: 'label_digital', text: 'L’azienda ha valutato l’uso di un supporto dati digitale come QR code?', hint: 'Può essere una misura utile per la gestione delle informazioni aggiuntive.', ref: 'Art. 12(7) PPWR', when: p => p.roles.manufacturer || p.roles.importer, tag: 'voluntary' }
+        ]
+      },
+      {
+        id: 'epr', code: 'E', title: 'Responsabilità Estesa del Produttore (EPR)', subtitle: 'Registrazione, reporting, contribuzione',
+        regulation: 'Capo VIII PPWR',
+        keyAttributes: [
+          'Produttore EPR per Stato membro',
+          'Registrazione',
+          'Reporting',
+          'Contributi e PRO'
+        ],
+        questions: [
+          { id: 'epr_map', text: 'L’azienda ha verificato per quali flussi e in quali Stati membri è produttore ai fini EPR?', hint: 'Il ruolo EPR dipende dalla prima messa a disposizione nel territorio del singolo Stato membro.', ref: 'Art. 44 PPWR', when: p => p.epr.isProducer, tag: 'mandatory' },
+          { id: 'epr_registration', text: 'L’azienda è registrata nei registri EPR rilevanti?', hint: 'L’obbligo è Stato per Stato.', ref: 'Art. 44 PPWR', when: p => p.epr.isProducer, tag: 'mandatory' },
+          { id: 'epr_reporting', text: 'L’azienda dispone di dati per materiale e per Stato membro sui volumi immessi sul mercato?', hint: 'Il reporting è uno degli obblighi più rilevanti del produttore EPR.', ref: 'Art. 44 PPWR', when: p => p.epr.isProducer, tag: 'mandatory' },
+          { id: 'epr_pro', text: 'L’azienda versa contributi o aderisce a sistemi/organizzazioni EPR applicabili?', hint: 'La contribuzione è conseguenza tipica del ruolo di produttore.', ref: 'Capo VIII PPWR', when: p => p.epr.isProducer, tag: 'mandatory' }
+        ]
+      },
+      {
+        id: 'drs', code: 'F', title: 'Sistemi di Deposito Cauzionale (DRS)', subtitle: 'Bottiglie e lattine per bevande',
+        regulation: 'Art. 50 PPWR',
+        keyAttributes: [
+          'Bottiglie e lattine per bevande',
+          'Marchio del sistema',
+          'Adesione al sistema nazionale',
+          'Tracciabilità dei volumi'
+        ],
+        questions: [
+          { id: 'drs_scope', text: 'L’azienda immette sul mercato bottiglie di plastica monouso o lattine in metallo per bevande fino a 3 litri?', hint: 'La sezione si attiva solo per flussi beverage rilevanti.', ref: 'Art. 50 PPWR', when: p => (p.roles.manufacturer || p.roles.importer || p.roles.distributor) && (p.materials.includes('plastic') || p.materials.includes('metal')), tag: 'mandatory' },
+          { id: 'drs_marking', text: 'Gli imballaggi soggetti a DRS riportano il marchio richiesto nello Stato membro di vendita?', hint: 'Le regole di marcatura sono gestite a livello di sistema nazionale.', ref: 'FAQ DRS', when: p => (p.roles.manufacturer || p.roles.importer) && (p.materials.includes('plastic') || p.materials.includes('metal')), tag: 'mandatory' }
+        ]
+      },
+      {
+        id: 'operations', code: 'G', title: 'Conformità Operativa & Governance', subtitle: 'Contratti, roadmap, procedure interne',
+        regulation: 'Art. 15, 16, 58-62 PPWR',
+        keyAttributes: [
+          'Clausole contrattuali',
+          'Roadmap scadenze',
+          'Responsabilità interne',
+          'Gestione non conformità'
+        ],
+        questions: [
+          { id: 'ops_contracts', text: 'I contratti con fornitori e partner coprono gli aspetti PPWR rilevanti?', hint: 'Le clausole contrattuali aiutano a governare la supply chain documentale.', ref: 'Art. 16 PPWR', when: p => hasAnyRole(p), tag: 'mandatory' },
+          { id: 'ops_owner', text: 'È stato individuato un responsabile interno per la compliance PPWR?', hint: 'È una misura organizzativa utile a presidiare le scadenze.', ref: 'Best practice', when: p => hasAnyRole(p), tag: 'voluntary' },
+          { id: 'ops_noncompliance', text: 'Esiste una procedura per intercettare e gestire imballaggi non conformi?', hint: 'Particolarmente rilevante per fabbricanti, importatori e distributori.', ref: 'Art. 15, 18, 19 PPWR', when: p => p.roles.manufacturer || p.roles.importer || p.roles.distributor, tag: 'mandatory' }
+        ]
+      }
+    ];
+
+    const answers = {};
+    let currentCategoryIndex = 0;
+
+    function hasAnyRole(p) {
+      return Object.values(p.roles).some(Boolean);
+    }
+
+    function goTo(id) {
+      ['screen-intro', 'screen-onboarding', 'screen-questionnaire', 'screen-results'].forEach(screen => {
+        document.getElementById(screen).classList.toggle('hidden', screen !== id);
+      });
+      if (id === 'screen-onboarding') updateOnboardingSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderIntro() {
+      const box = document.getElementById('intro-grid');
+      box.innerHTML = INTRO_CATEGORIES.map(cat => `
+        <div class="intro-card">
+          <div class="intro-code">${cat.code}</div>
+          <div style="font-weight:700; margin-bottom:4px;">${cat.title}</div>
+          <div class="muted small">${cat.total} prescrizioni</div>
+        </div>
+      `).join('');
+    }
+
+    function createCheckboxCard(item, group, target) {
+      return `
+        <div class="option-card" id="${group}-${item.id}-card">
+          <label>
+            <input type="checkbox" id="${group}-${item.id}" onchange="toggleOption('${group}','${item.id}')" />
+            <strong>${item.label}</strong>
+            <span class="muted small">${item.desc || ''}</span>
+          </label>
+        </div>
+      `;
+    }
+
+    function renderOnboardingOptions() {
+      document.getElementById('roles-grid').innerHTML = ROLE_OPTIONS.map(item => createCheckboxCard(item, 'role')).join('');
+      document.getElementById('channels-grid').innerHTML = CHANNEL_OPTIONS.map(item => createCheckboxCard(item, 'channel')).join('');
+      document.getElementById('flows-grid').innerHTML = FLOW_OPTIONS.map(item => createCheckboxCard(item, 'flow')).join('');
+
+      const materialsCard = document.createElement('div');
+      materialsCard.className = 'card';
+      materialsCard.innerHTML = `
+        <div class="section-title">4. Materiali di imballaggio principali</div>
+        <div class="option-grid">${PACKAGING_MATERIALS.map(item => createCheckboxCard(item, 'material')).join('')}</div>
+      `;
+      document.getElementById('screen-onboarding').insertBefore(materialsCard, document.getElementById('onboarding-summary'));
+
+      document.querySelectorAll('input[name="recipient"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+      document.querySelectorAll('input[name="distance-sales"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+      document.querySelectorAll('input[name="microenterprise"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+      document.querySelectorAll('input[name="service-footprint"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+      document.querySelectorAll('input[name="service-it"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+      document.querySelectorAll('input[name="service-data"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+      document.querySelectorAll('input[name="service-tech"]').forEach(el => el.addEventListener('change', updateOnboardingSummary));
+    }
+
+    function toggleOption(group, id) {
+      const checked = document.getElementById(`${group}-${id}`).checked;
+      document.getElementById(`${group}-${id}-card`).classList.toggle('selected', checked);
+
+      if (group === 'role') profile.roles[id] = checked;
+      if (group === 'channel') profile.channels[id] = checked;
+      if (group === 'flow') profile.flows[id] = checked;
+      if (group === 'material') {
+        if (checked && !profile.materials.includes(id)) profile.materials.push(id);
+        if (!checked) profile.materials = profile.materials.filter(x => x !== id);
+      }
+      updateOnboardingSummary();
+    }
+
+    function updateCompanyName() {
+      const value = document.getElementById('company-name')?.value || '';
+      profile.companyName = value.trim();
+      updateOnboardingSummary();
+    }
+
+    function deriveEPR() {
+      const producerFlows = [];
+      FLOW_OPTIONS.forEach(opt => {
+        if (profile.flows[opt.id]) producerFlows.push(opt.label);
+      });
+      profile.companyName = document.getElementById('company-name')?.value?.trim() || profile.companyName || '';
+      profile.recipient = document.querySelector('input[name="recipient"]:checked')?.value || null;
+      profile.distanceSalesCrossBorder = document.querySelector('input[name="distance-sales"]:checked')?.value || null;
+      profile.microenterprise = document.querySelector('input[name="microenterprise"]:checked')?.value || null;
+      profile.epr.isProducer = producerFlows.length > 0;
+      profile.epr.producerFlows = producerFlows;
+      profile.serviceScope.footprint = document.querySelector('input[name="service-footprint"]:checked')?.value || null;
+      profile.serviceScope.itMaturity = document.querySelector('input[name="service-it"]:checked')?.value || null;
+      profile.serviceScope.dataLandscape = document.querySelector('input[name="service-data"]:checked')?.value || null;
+      profile.serviceScope.techPreference = document.querySelector('input[name="service-tech"]:checked')?.value || null;
+    }
+
+    function updateOnboardingSummary() {
+      deriveEPR();
+      const roles = ROLE_OPTIONS.filter(x => profile.roles[x.id]).map(x => x.label);
+      const channels = CHANNEL_OPTIONS.filter(x => profile.channels[x.id]).map(x => x.label);
+      const materials = PACKAGING_MATERIALS.filter(x => profile.materials.includes(x.id)).map(x => x.label);
+      const box = document.getElementById('onboarding-summary');
+      box.innerHTML = `
+        <div class="section-title">Riepilogo profilo</div>
+        <div class="summary-item"><strong>Azienda:</strong> ${profile.companyName || 'non inserita'}</div>
+        <div class="summary-item"><strong>Ruoli:</strong> ${roles.length ? roles.join(', ') : 'non selezionati'}</div>
+        <div class="summary-item"><strong>Canali:</strong> ${channels.length ? channels.join(', ') : 'non selezionati'}</div>
+        <div class="summary-item"><strong>Materiali:</strong> ${materials.length ? materials.join(', ') : 'non selezionati'}</div>
+        <div class="summary-item"><strong>Produttore EPR:</strong> ${profile.epr.isProducer ? 'sì' : 'non emerge dalle risposte iniziali'}</div>
+        ${profile.epr.isProducer ? `<div class="summary-item"><strong>Flussi EPR:</strong> ${profile.epr.producerFlows.map(x => `<span class="pill">${x}</span>`).join('')}</div>` : ''}
+        <div class="summary-item"><strong>Scoping servizi:</strong> ${[
+          profile.serviceScope.footprint === 'multi' ? 'multi-country' : profile.serviceScope.footprint === 'single' ? 'single-country' : null,
+          profile.serviceScope.itMaturity,
+          profile.serviceScope.dataLandscape,
+          profile.serviceScope.techPreference
+        ].filter(Boolean).join(' · ') || 'non compilato'}</div>
+      `;
+    }
+
+    function getVisibleQuestions(cat) {
+      return cat.questions.filter(q => q.when(profile));
+    }
+
+    function startQuestionnaire() {
+      if (!hasAnyRole(profile)) {
+        alert('Seleziona almeno un ruolo operativo nella supply chain.');
+        return;
+      }
+      currentCategoryIndex = 0;
+      goTo('screen-questionnaire');
+      renderQuestionnaire();
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = CATEGORIES.map((cat, index) => {
+        const visibleCount = getVisibleQuestions(cat).length;
+        const done = index < currentCategoryIndex;
+        return `<div class="tab ${index === currentCategoryIndex ? 'active' : ''} ${done ? 'done' : ''}" onclick="setCategory(${index})" title="${cat.title}${visibleCount === 0 ? ' - nessuna domanda applicabile' : ''}">${cat.code}</div>`;
+      }).join('');
+    }
+
+    function renderQuestionnaire() {
+      deriveEPR();
+      renderTabs();
+      const cat = CATEGORIES[currentCategoryIndex];
+      const visibleQuestions = getVisibleQuestions(cat);
+
+      document.getElementById('step-label').textContent = `Sezione ${currentCategoryIndex + 1} di ${CATEGORIES.length} — ${cat.title}`;
+      document.getElementById('progress-fill').style.width = `${Math.round(((currentCategoryIndex + 1) / CATEGORIES.length) * 100)}%`;
+      document.getElementById('cat-code').textContent = cat.code;
+      document.getElementById('cat-title').textContent = cat.title;
+      document.getElementById('cat-subtitle').textContent = cat.subtitle;
+      document.getElementById('cat-regulation').textContent = cat.regulation;
+      document.getElementById('key-attrs').innerHTML = cat.keyAttributes.map(k => `<li>${k}</li>`).join('');
+
+      const qBox = document.getElementById('questions-container');
+      if (!visibleQuestions.length) {
+        qBox.innerHTML = `<div class="empty-state">Nessuna domanda applicabile in questa sezione per il profilo selezionato.</div>`;
+      } else {
+        qBox.innerHTML = visibleQuestions.map((q, index) => renderQuestionCard(q, index)).join('');
+      }
+
+      document.getElementById('answered-counter').textContent = `${visibleQuestions.filter(q => answers[q.id]).length}/${visibleQuestions.length} domande`;
+      renderSidebar();
+    }
+
+    function renderQuestionCard(q, index) {
+      const answer = answers[q.id] || '';
+      const tagClass = q.tag === 'mandatory' ? 'tag-mandatory' : 'tag-voluntary';
+      const tagLabel = q.tag === 'mandatory' ? 'Obbligatorio' : 'Raccomandato';
+      return `
+        <div class="question-card">
+          <div class="question-top">
+            <div>
+              <span class="tag ${tagClass}">${tagLabel}</span>
+              <span class="small muted">Q${index + 1}</span>
+            </div>
+            <span class="ref">${q.ref}</span>
+          </div>
+          <div class="question-text">${q.text}</div>
+          <div class="answer-row">
+            ${['complete','partial','absent'].map(key => `
+              <button class="answer-btn ${key} ${answer === key ? 'selected-answer' : ''}" onclick="setAnswer('${q.id}','${key}')">
+                <strong>${MATURITY[key].label}</strong>
+                <small>${key === 'complete' ? 'Presidiato e documentato' : key === 'partial' ? 'Gestito, non sistematico' : 'Non ancora affrontato'}</small>
+              </button>
+            `).join('')}
+          </div>
+          <div class="hint-toggle" onclick="toggleHint('hint-${q.id}')">▼ Nota per il compliance officer</div>
+          <div class="hint-box" id="hint-${q.id}">${q.hint}</div>
+        </div>
+      `;
+    }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function setAnswer(id, value) {
+      answers[id] = value;
+      renderQuestionnaire();
+    }
+
+    function setCategory(index) {
+      currentCategoryIndex = index;
+      renderQuestionnaire();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextCategory() {
+      if (currentCategoryIndex < CATEGORIES.length - 1) {
+        currentCategoryIndex += 1;
+        renderQuestionnaire();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResults();
+      }
+    }
+
+    function prevCategory() {
+      if (currentCategoryIndex > 0) {
+        currentCategoryIndex -= 1;
+        renderQuestionnaire();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        goTo('screen-onboarding');
+      }
+    }
+
+    function scoreCategory(cat) {
+      const visible = getVisibleQuestions(cat);
+
+      if (visible.length === 0) {
+        return {
+          total: 0,
+          answered: 0,
+          max: 0,
+          pct: null,
+          label: 'Non considerato',
+          visibleCount: 0,
+          notApplicable: true,
+          noAnswer: false
+        };
+      }
+
+      let total = 0;
+      let answered = 0;
+      let hasAnswers = false;
+
+      visible.forEach(q => {
+        const val = answers[q.id];
+        if (val) {
+          hasAnswers = true;
+          total += MATURITY[val].points;
+          answered += 1;
+        }
+      });
+
+      if (!hasAnswers) {
+        return {
+          total: 0,
+          answered: 0,
+          max: 0,
+          pct: null,
+          label: 'No risposta',
+          visibleCount: visible.length,
+          notApplicable: false,
+          noAnswer: true
+        };
+      }
+
+      const max = answered * 2;
+      const pct = max ? Math.round((1 - total / max) * 100) : null;
+      const label = pct >= 75 ? 'Conforme' : pct >= 40 ? 'Parziale' : 'Critico';
+      return { total, answered, max, pct, label, visibleCount: visible.length, notApplicable: false, noAnswer: false };
+    }
+
+    function scoreLabelClass(label) {
+      if (label === 'Conforme') return 'score-ok';
+      if (label === 'Parziale') return 'score-mid';
+      if (label === 'Non considerato') return 'score-na';
+      if (label === 'No risposta') return 'score-na';
+      return 'score-bad';
+    }
+
+    function renderSidebar() {
+      const roles = ROLE_OPTIONS.filter(x => profile.roles[x.id]).map(x => x.label).join(', ') || '—';
+      const channels = CHANNEL_OPTIONS.filter(x => profile.channels[x.id]).map(x => x.label).join(', ') || '—';
+      const epr = profile.epr.isProducer ? profile.epr.producerFlows.join(', ') : 'No';
+      const materials = PACKAGING_MATERIALS.filter(x => profile.materials.includes(x.id)).map(x => x.label).join(', ') || '—';
+
+      document.getElementById('profile-company').textContent = profile.companyName || '—';
+      document.getElementById('profile-roles').textContent = roles;
+      document.getElementById('profile-channels').textContent = channels;
+      document.getElementById('profile-epr').textContent = epr;
+      document.getElementById('profile-materials').textContent = materials;
+
+      const box = document.getElementById('live-summary');
+      box.innerHTML = CATEGORIES.map((cat, index) => {
+        const sc = scoreCategory(cat);
+        const label = sc.notApplicable ? 'Non considerato' : sc.noAnswer ? 'No risposta' : sc.label;
+        return `
+          <div class="side-row ${index === currentCategoryIndex ? 'active' : ''}" onclick="setCategory(${index})">
+            <span>${cat.code}</span>
+            <span style="flex:1">${cat.title.split(' ')[0]}</span>
+            <span class="score-badge ${scoreLabelClass(label)}">${label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function computeOverall() {
+      let total = 0;
+      let max = 0;
+      Object.values(CATEGORIES).forEach(cat => {
+        const sc = scoreCategory(cat);
+        if (sc.notApplicable || sc.noAnswer) return;
+        total += sc.total;
+        max += sc.max;
+      });
+      const pct = max ? Math.round((1 - total / max) * 100) : 100;
+      const label = pct >= 75 ? 'Conforme' : pct >= 40 ? 'Parziale' : 'Critico';
+      return { pct, label };
+    }
+
+
+    const EXECUTIVE_OBLIGATIONS = [
+      { id: 'registration', num: 1, title: 'Registrazione', questionIds: ['epr_map', 'epr_registration'] },
+      { id: 'packagingCompliance', num: 2, title: 'Conformità del packaging', questionIds: ['sust_metals', 'sust_pfas', 'sust_recyclability', 'sust_recycled'] },
+      { id: 'documentation', num: 3, title: 'Documentazione tecnica e DoC', questionIds: ['sust_docs'] },
+      { id: 'labelling', num: 4, title: 'Etichettatura', questionIds: ['label_materials', 'label_reusable', 'label_digital'] },
+      { id: 'eprContrib', num: 5, title: 'Contribuzione al sistema EPR', questionIds: ['epr_pro'] },
+      { id: 'reporting', num: 6, title: 'Reporting', questionIds: ['epr_reporting'] },
+      { id: 'reuseTargets', num: 7, title: 'Obiettivi di riutilizzo', questionIds: ['reuse_horeca', 'reuse_refill', 'reuse_b2b', 'reuse_ecom'] },
+      { id: 'supplierMgmt', num: 8, title: 'Gestione dei fornitori di packaging', questionIds: ['scope_supplier_docs', 'ops_contracts'] }
+    ];
+
+    function getQuestionById(id) {
+      for (const cat of CATEGORIES) {
+        const found = cat.questions.find(q => q.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function evaluateQuestionStatus(questionId) {
+      const q = getQuestionById(questionId);
+      if (!q || !q.when(profile)) {
+        return { applicable: false, answer: null, label: 'Non considerato' };
+      }
+      const answer = answers[questionId] || 'no_answer';
+      return {
+        applicable: true,
+        answer,
+        label: MATURITY[answer].label,
+        text: q.text
+      };
+    }
+
+    function scoreExecutiveObligation(obligation) {
+      const statuses = obligation.questionIds.map(evaluateQuestionStatus);
+      const applicable = statuses.filter(s => s.applicable);
+      if (!applicable.length) {
+        return { label: 'Non considerato', badgeClass: scoreLabelClass('Non considerato'), applicable: false, supports: [] };
+      }
+      if (applicable.every(s => s.answer === 'no_answer')) {
+        return { label: 'No risposta', badgeClass: scoreLabelClass('No risposta'), applicable: true, supports: applicable };
+      }
+      if (applicable.some(s => s.answer === 'absent')) {
+        return { label: 'Critico', badgeClass: scoreLabelClass('Critico'), applicable: true, supports: applicable };
+      }
+      if (applicable.some(s => s.answer === 'partial')) {
+        return { label: 'Parziale', badgeClass: scoreLabelClass('Parziale'), applicable: true, supports: applicable };
+      }
+      return { label: 'Conforme', badgeClass: scoreLabelClass('Conforme'), applicable: true, supports: applicable };
+    }
+
+
+    function buildServiceRecommendation() {
+      const scores = Object.fromEntries(CATEGORIES.map(cat => [cat.id, scoreCategory(cat)]));
+      const materialsCount = profile.materials.length;
+      const advisoryAssessment = scores.scope.label === 'Critico' || scores.scope.label === 'Parziale' || scores.sustainability.label === 'Critico' || scores.epr.label === 'Critico' || scores.epr.label === 'Parziale';
+      const dataAssessment = profile.serviceScope.itMaturity === 'fragmented' || profile.serviceScope.dataLandscape === 'mixed' || profile.serviceScope.dataLandscape === 'supplier-driven' || scores.operations.label === 'Critico' || scores.epr.label === 'Parziale';
+      const needImplementation = scores.operations.label === 'Critico' || scores.labelling.label === 'Critico' || scores.epr.label === 'Critico' || profile.epr.isProducer;
+
+      let technologyTitle = 'Data Model & Monitoring Dashboard';
+      let technologyWhy = 'Approccio consigliato per strutturare i dati PPWR, creare visibilità trasversale e accelerare reporting e monitoraggio.';
+      const tech = profile.serviceScope.techPreference;
+      const it = profile.serviceScope.itMaturity;
+      const footprint = profile.serviceScope.footprint;
+      const data = profile.serviceScope.dataLandscape;
+
+      if (tech === 'erp' || (it === 'structured' && footprint === 'single' && materialsCount <= 2)) {
+        technologyTitle = 'Integrazione con sistemi esistenti (ERP)';
+        technologyWhy = 'Indicata quando esistono sistemi già robusti e il perimetro PPWR può essere gestito con un’estensione mirata dei processi correnti.';
+      } else if (tech === 'market' || (footprint === 'multi' && it !== 'structured')) {
+        technologyTitle = 'Soluzione di mercato (tool PPWR/ESG)';
+        technologyWhy = 'Indicata per perimetri multi-country, reporting ricorrente e necessità di accelerare il time-to-compliance con una piattaforma dedicata.';
+      } else if (tech === 'custom' || (footprint === 'multi' && data === 'supplier-driven' && materialsCount >= 3)) {
+        technologyTitle = 'Piattaforma custom end-to-end';
+        technologyWhy = 'Indicata per scenari complessi con molti flussi, più mercati e forte integrazione tra dati fornitore, audit trail e reporting esterno.';
+      }
+
+      const cards = [
+        {
+          head: 'Advisory Services',
+          text: advisoryAssessment
+            ? 'Supportiamo l’azienda nella lettura normativa, nella definizione delle priorità e nella costruzione di una roadmap di adeguamento PPWR.'
+            : 'Il presidio normativo appare più maturo; il supporto advisory può focalizzarsi su ottimizzazione e aggiornamento periodico.',
+          bullets: [
+            'Assessment regolatorio e funzionale su packaging, mercati e ruoli',
+            'Mappatura di obblighi, responsabilità e gap di compliance',
+            'Definizione del modello operativo e della roadmap'
+          ],
+          badges: [advisoryAssessment ? 'Priorità alta' : 'Priorità mirata']
+        },
+        {
+          head: 'Data & Process Assessment',
+          text: dataAssessment
+            ? 'Valutiamo dati, processi e capacità di reporting per impostare un modello sostenibile di raccolta e governo delle informazioni PPWR.'
+            : 'Il disegno dati/processi può essere concentrato su consolidamento e monitoraggio continuo.',
+          bullets: [
+            'Analisi di sistemi IT, qualità dei dati e flussi fornitore',
+            'Data gap analysis e architettura target',
+            'Disegno di responsabilità operative e governance'
+          ],
+          badges: [profile.serviceScope.itMaturity || 'Maturità non indicata']
+        },
+        {
+          head: 'Technology Enablement',
+          text: `Opzione suggerita: ${technologyTitle}. ${technologyWhy}`,
+          bullets: [
+            'Configurazione o disegno della soluzione più adatta al contesto',
+            'Setup di dashboard, reporting EPR, etichettatura e audit trail',
+            'Supporto all’integrazione con ERP, fornitori o registri esterni'
+          ],
+          badges: [technologyTitle]
+        }
+      ];
+
+      const phases = ['Fase 0 · Mobilization'];
+      if (advisoryAssessment) phases.push('Fase 1 · Functional & Regulatory Assessment');
+      if (dataAssessment) phases.push('Fase 2 · Technology & Data Assessment');
+      if (needImplementation) phases.push('Fase 3 · Implementation & Data Model');
+
+      const note = technologyTitle === 'Piattaforma custom end-to-end'
+        ? 'Per il profilo selezionato è consigliabile un percorso completo: assessment iniziale, data model dedicato e implementazione progressiva della soluzione.'
+        : `Per il profilo selezionato, NTT DATA può combinare advisory e abilitazione tecnologica con un focus prevalente su: ${technologyTitle}.`;
+
+      return { cards, phases, note };
+    }
+
+    function buildExecutiveSummary() {
+      const perCategory = CATEGORIES.map(cat => ({ cat, score: scoreCategory(cat) }));
+      const considered = perCategory.filter(x => !x.score.notApplicable);
+      const notApplicable = perCategory.filter(x => x.score.notApplicable).length;
+      const criticalCats = considered.filter(x => x.score.label === 'Critico');
+      const partialCats = considered.filter(x => x.score.label === 'Parziale');
+      const overall = computeOverall();
+
+      let headline = 'Presidio PPWR da rafforzare';
+      let summary = 'Il profilo analizzato mostra obblighi PPWR rilevanti e richiede un piano di adeguamento strutturato.';
+      if (overall.label === 'Conforme') {
+        headline = 'Presidio PPWR complessivamente solido';
+        summary = 'Le aree rilevanti risultano in buona parte presidiate; restano da mantenere monitoraggio e aggiornamento operativo.';
+      } else if (overall.label === 'Parziale') {
+        headline = 'Presidio PPWR parziale';
+        summary = 'Il profilo presenta basi di conformità presenti ma non ancora omogenee sulle aree più rilevanti.';
+      }
+
+      const messages = [];
+      if (profile.companyName) messages.push(`Azienda analizzata: ${profile.companyName}.`);
+      messages.push(`Ruoli individuati: ${ROLE_OPTIONS.filter(x => profile.roles[x.id]).map(x => x.label).join(', ') || 'nessuno'}.`);
+      messages.push(profile.epr.isProducer
+        ? `L'azienda risulta anche potenziale produttore EPR per i seguenti flussi: ${profile.epr.producerFlows.join(', ')}.`
+        : `Dalle risposte iniziali non emerge un ruolo di produttore EPR nei flussi selezionati.`);
+      messages.push(`Sono considerate ${considered.length} aree del questionario; ${notApplicable} risultano non considerate per il profilo selezionato.`);
+      if (criticalCats.length) messages.push(`Le aree a priorità immediata sono: ${criticalCats.map(x => x.cat.title).join(', ')}.`);
+      else if (partialCats.length) messages.push(`Non emergono aree critiche, ma richiedono consolidamento: ${partialCats.map(x => x.cat.title).join(', ')}.`);
+      else messages.push('Non emergono gap critici o parziali nelle aree considerate.');
+
+      const priorities = [];
+      criticalCats.slice(0, 3).forEach(x => priorities.push({ type: 'critico', title: x.cat.title, text: 'Aprire immediatamente un piano di remediation sulle domande non presidiate di questa area.' }));
+      if (!priorities.length) {
+        partialCats.slice(0, 3).forEach(x => priorities.push({ type: 'parziale', title: x.cat.title, text: 'Formalizzare processi, responsabilità e documentazione per consolidare la conformità.' }));
+      }
+      if (!priorities.length) {
+        priorities.push({ type: 'na', title: 'Monitoraggio continuo', text: 'Mantenere il presidio attuale e aggiornare periodicamente dati, contratti e documentazione tecnica.' });
+      }
+
+      return { headline, summary, messages, priorities, considered: considered.length, notApplicable, priorityCount: priorities.length };
+    }
+
+    function showResults() {
+      deriveEPR();
+      goTo('screen-results');
+      const overall = computeOverall();
+      const exec = buildExecutiveSummary();
+      const labelHtml = `<span class="score-badge ${scoreLabelClass(overall.label)}">${overall.label}</span>`;
+      document.getElementById('overall-label').innerHTML = labelHtml;
+      document.getElementById('overall-pct').textContent = `${overall.pct}%`;
+      document.getElementById('executive-headline').textContent = profile.companyName ? `${exec.headline} — ${profile.companyName}` : exec.headline;
+      document.getElementById('executive-summary-text').textContent = exec.summary;
+      document.getElementById('kpi-considered').textContent = exec.considered;
+      document.getElementById('kpi-na').textContent = exec.notApplicable;
+      document.getElementById('kpi-priority').textContent = exec.priorityCount;
+      document.getElementById('kpi-epr').textContent = profile.epr.isProducer ? 'Sì' : 'No';
+      document.getElementById('executive-messages').innerHTML = exec.messages.map(msg => `<li>${msg}</li>`).join('');
+      document.getElementById('executive-priorities').innerHTML = exec.priorities.map(item => `
+        <div class="priority-item ${item.type === 'parziale' ? 'mid' : item.type === 'na' ? 'na' : ''}">
+          <strong>${item.title}</strong><div style="margin-top:4px;">${item.text}</div>
+        </div>
+      `).join('');
+      const serviceRec = buildServiceRecommendation();
+      document.getElementById('service-recommendations').innerHTML = serviceRec.cards.map(card => `
+        <div class="service-card">
+          <div class="service-card-head">${card.head}</div>
+          <div class="service-card-body">
+            <p>${card.text}</p>
+            <ul>${card.bullets.map(item => `<li>${item}</li>`).join('')}</ul>
+            <div class="service-badges">${card.badges.map(b => `<span class="service-badge">${b}</span>`).join('')}</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('service-phases').innerHTML = serviceRec.phases.map(phase => `<span class="phase-pill">${phase}</span>`).join('');
+      document.getElementById('service-note').textContent = serviceRec.note;
+      document.getElementById('executive-obligations').innerHTML = EXECUTIVE_OBLIGATIONS.map(ob => {
+        const status = scoreExecutiveObligation(ob);
+        return `
+          <div class="obligation-card">
+            <div class="obligation-top">
+              <div class="obligation-heading">
+                <span class="obligation-num">${ob.num}</span>
+                <div class="obligation-title-wrap">
+                  <div class="obligation-title">${ob.title}</div>
+                  <div class="obligation-subtitle">Obbligo chiave del produttore</div>
+                </div>
+              </div>
+              <span class="score-badge ${status.badgeClass}">${status.label}</span>
+            </div>
+            <div class="obligation-support">
+              ${status.applicable
+                ? `<div class="obligation-support-title">Evidenze considerate</div><ul>${status.supports.map(s => `<li><strong>${s.label}:</strong> ${s.text}</li>`).join('')}</ul>`
+                : `<div class="obligation-empty">Punto non applicabile al profilo selezionato.</div>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let critical = 0, partial = 0, complete = 0;
+      const resultsBox = document.getElementById('results-by-category');
+
+      resultsBox.innerHTML = CATEGORIES.map(cat => {
+        const sc = scoreCategory(cat);
+
+        if (sc.notApplicable) {
+          return `
+            <div class="cat-score-card">
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+                <div><strong>${cat.code}. ${cat.title}</strong></div>
+                <span class="score-badge ${scoreLabelClass('Non considerato')}">Non considerato</span>
+              </div>
+              <div class="small muted">Sezione non applicabile al profilo selezionato</div>
+            </div>
+          `;
+        }
+
+        if (sc.noAnswer) {
+          return `
+            <div class="cat-score-card">
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+                <div><strong>${cat.code}. ${cat.title}</strong></div>
+                <span class="score-badge ${scoreLabelClass('No risposta')}">No risposta</span>
+              </div>
+              <div class="small muted">Nessuna risposta fornita per questa sezione</div>
+            </div>
+          `;
+        }
+
+        const visible = getVisibleQuestions(cat);
+        const gaps = visible.filter(q => {
+          const val = answers[q.id];
+          return !val || val !== 'complete';
+        });
+        critical += gaps.filter(q => answers[q.id] === 'absent').length;
+        partial += gaps.filter(q => answers[q.id] === 'partial').length;
+        complete += visible.filter(q => answers[q.id] === 'complete').length;
+
+        return `
+          <div class="cat-score-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div><strong>${cat.code}. ${cat.title}</strong></div>
+              <span class="score-badge ${scoreLabelClass(sc.label)}">${sc.label}</span>
+            </div>
+            <div class="bar-outer"><div class="bar-inner" style="width:${sc.pct}%; background:${sc.label === 'Conforme' ? 'var(--green)' : sc.label === 'Parziale' ? 'var(--yellow)' : 'var(--red)'}"></div></div>
+            <div class="small muted">${sc.pct}% · ${sc.answered}/${sc.visibleCount} domande</div>
+            ${gaps.slice(0, 3).map(q => `
+              <div class="gap-box ${answers[q.id] === 'partial' ? 'partial' : answers[q.id] ? '' : 'na'}">
+                <strong>${answers[q.id] === 'partial' ? 'Parziale' : answers[q.id] === 'absent' ? 'Critico' : 'No risposta'}:</strong> ${q.text}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('critical-count').textContent = critical;
+      document.getElementById('partial-count').textContent = partial;
+      document.getElementById('complete-count').textContent = complete;
+
+      const chips = [];
+      if (profile.companyName) chips.push(profile.companyName);
+      ROLE_OPTIONS.filter(x => profile.roles[x.id]).forEach(x => chips.push(x.label));
+      if (profile.epr.isProducer) chips.push('Produttore EPR');
+      PACKAGING_MATERIALS.filter(x => profile.materials.includes(x.id)).forEach(x => chips.push(x.label));
+      document.getElementById('result-profile-chips').innerHTML = chips.map(c => `<span class="chip">${c}</span>`).join('');
+      populateEmailDefaults();
+    }
+
+
+    function getProfileChipHTML() {
+      return document.getElementById('result-profile-chips')?.innerHTML || '';
+    }
+
+    function buildEmailDefaults() {
+      const headline = document.getElementById('executive-headline')?.textContent || 'Vista executive PPWR';
+      const overallLabel = document.getElementById('overall-label')?.textContent?.trim() || 'Valutazione disponibile';
+      const overallPct = document.getElementById('overall-pct')?.textContent?.trim() || '';
+      const subject = `Screening PPWR${profile.companyName ? ' - ' + profile.companyName : ''} - ${headline}`;
+      const body = [
+        'Buongiorno,',
+        '',
+        profile.companyName ? `Azienda analizzata: ${profile.companyName}.` : null,
+        profile.companyName ? '' : null,
+        `in allegato condivido la vista executive del questionario PPWR.`,
+        '',
+        `Esito sintetico: ${overallLabel}${overallPct ? ' (' + overallPct + ')' : ''}.`,
+        '',
+        'Il PDF allegato riporta la sintesi finale, gli 8 obblighi del produttore e le priorità di azione.',
+        '',
+        'Cordiali saluti'
+      ].filter(v => v !== null).join('\n');
+      return { subject, body };
+    }
+
+    function populateEmailDefaults() {
+      const defaults = buildEmailDefaults();
+      const subjectEl = document.getElementById('email-subject');
+      const bodyEl = document.getElementById('email-body');
+      if (subjectEl && !subjectEl.value) subjectEl.value = defaults.subject;
+      if (bodyEl && !bodyEl.value) bodyEl.value = defaults.body;
+    }
+
+    function toggleEmailPanel() {
+      const panel = document.getElementById('email-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        populateEmailDefaults();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openEmailDraft() {
+      populateEmailDefaults();
+      const to = document.getElementById('email-to')?.value?.trim() || '';
+      const cc = document.getElementById('email-cc')?.value?.trim() || '';
+      const subject = document.getElementById('email-subject')?.value?.trim() || buildEmailDefaults().subject;
+      const body = document.getElementById('email-body')?.value?.trim() || buildEmailDefaults().body;
+      const params = new URLSearchParams();
+      if (cc) params.set('cc', cc);
+      params.set('subject', subject);
+      params.set('body', body);
+      window.location.href = `mailto:${encodeURIComponent(to)}?${params.toString()}`;
+    }
+
+    function buildPrintDocument() {
+      const headline = document.getElementById('executive-headline')?.textContent || 'Vista executive PPWR';
+      const summary = document.getElementById('executive-summary-text')?.textContent || 'Sintesi finale per il cliente.';
+      const company = profile.companyName ? `<p><strong>Azienda:</strong> ${profile.companyName}</p>` : '';
+      const profileChips = getProfileChipHTML();
+      const executiveArea = document.getElementById('executive-pdf-area');
+      if (!executiveArea) return '';
+      const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
+      const today = new Date().toLocaleDateString('it-IT');
+      return `<!DOCTYPE html>
+        <html lang="it">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>Vista executive PPWR</title>
+          ${styles}
+        </head>
+        <body>
+          <div class="print-export-root">
+            <div class="pdf-title-row">
+              <div class="section-head-left">
+                <div class="badge">Risultati screening PPWR</div>
+                <h2 style="margin-bottom:8px;">Gap Analysis — PPWR Compliance</h2>
+                <div class="chips">${profileChips}</div>
+              </div>
+              <div class="section-logo">
+                <div class="powered-by">powered by</div><img src="data:image/png;base64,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" alt="NTT DATA logo" />
+              </div>
+            </div>
+            <div class="executive-block" style="margin-bottom:20px;">
+              <div class="section-title">Introduzione</div>
+              ${company}
+              <p>${summary}</p>
+              <div class="pdf-meta">Data esportazione: ${today}</div>
+            </div>
+            ${executiveArea.innerHTML}
+          </div>
+        </body>
+        </html>`;
+    }
+
+
+    function exportExecutivePDF() {
+      const html = buildPrintDocument();
+      if (!html) return;
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Impossibile aprire la finestra di stampa. Verifica il blocco popup del browser.');
+        return;
+      }
+
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      win.focus();
+
+      const triggerPrint = () => {
+        setTimeout(() => {
+          win.print();
+        }, 500);
+      };
+
+      if (win.document.readyState === 'complete') triggerPrint();
+      else win.addEventListener('load', triggerPrint, { once: true });
+    }
+
+    function restartAll() {
+      window.location.reload();
+    }
+
+    renderIntro();
+    renderOnboardingOptions();
+    updateOnboardingSummary();
+  </script>
+</body>
+</html>
